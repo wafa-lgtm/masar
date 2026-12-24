@@ -1,0 +1,13 @@
+- q: { en: 'Which versions does `^2.3.0` accept?', ar: 'أي إصدارات تقبلها `^2.3.0`؟' }
+  options:
+    - { en: 'Only 2.3.0', ar: '2.3.0 فقط' }
+    - { en: '2.3.0 and up, but below 3.0.0', ar: '2.3.0 فما فوق ولكن أقل من 3.0.0' }
+    - { en: 'Anything above 2.3.0', ar: 'أي إصدار أعلى من 2.3.0' }
+  answer: 1
+  why: { en: 'Version 3 may break your code, so it needs your decision.', ar: 'قد يكسر الإصدار 3 كودك، لذا يحتاج إلى قرارك.' }
+- q: { en: 'A package does exactly what you want, but its last release was four years ago. What now?', ar: 'تفعل حزمة ما تريده تمامًا، لكن آخر إصدار لها قبل أربع سنوات. ما العمل؟' }
+  options:
+    - { en: 'Take it, it is clearly finished', ar: 'آخذها، من الواضح أنها مكتملة' }
+    - { en: 'Look for a maintained one, or write the small part you need', ar: 'أبحث عن حزمة تُصان، أو أكتب الجزء الصغير الذي أحتاجه' }
+  answer: 1
+  why: { en: 'Flutter moves on. In 3.50 Material itself became a package, and old packages need work for that.', ar: 'يتطور Flutter باستمرار. في 3.50 أصبحت Material نفسها حزمة، وتحتاج الحزم القديمة إلى تعديل لذلك.' }

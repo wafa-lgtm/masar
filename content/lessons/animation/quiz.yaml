@@ -1,0 +1,11 @@
+- q: { en: 'What is the quickest way to animate a change of colour and size?', ar: 'ما أسرع طريقة لتحريك تغيّر اللون والحجم؟' }
+  options: ['`AnimatedContainer`', '`AnimationController`', '`Timer`']
+  answer: 0
+  why: { en: 'It notices the new values and fills in the way. A controller is for movement that you steer yourself.', ar: 'يلاحظ القيم الجديدة ويكمل الطريق بنفسه. أما المتحكم فللحركة التي تقودها أنت.' }
+- q: { en: 'What must you do with an `AnimationController`?', ar: 'ماذا يجب أن تفعل مع `AnimationController`؟' }
+  options:
+    - { en: 'Create it in `build`', ar: 'إنشاؤه داخل `build`' }
+    - { en: 'Dispose of it in `dispose`', ar: 'التخلص منه في `dispose`' }
+    - { en: 'Make it `const`', ar: 'جعله `const`' }
+  answer: 1
+  why: { en: 'Otherwise it keeps ticking after the screen is gone.', ar: 'وإلا استمر في العمل بعد زوال الشاشة.' }

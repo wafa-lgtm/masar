@@ -1,0 +1,11 @@
+- q: { en: 'How does a screen hand a value back to the one below it?', ar: 'كيف تعيد شاشة قيمة إلى الشاشة التي تحتها؟' }
+  options: ['`Navigator.pop(context, value)`', '`Navigator.push(context, value)`', '`return value` in `build`']
+  answer: 0
+  why: { en: 'The value becomes the result of the `await Navigator.push(…)` that opened the screen.', ar: 'تصبح القيمة نتيجة `await Navigator.push(…)` التي فتحت الشاشة.' }
+- q: { en: 'What is `null` after `await Navigator.push<Color>(…)`?', ar: 'ما معنى أن تكون النتيجة `null` بعد `await Navigator.push<Color>(…)`؟' }
+  options:
+    - { en: 'A bug in Flutter', ar: 'خطأ في Flutter' }
+    - { en: 'The user went back without choosing', ar: 'عاد المستخدم دون اختيار' }
+    - { en: 'The screen is still open', ar: 'الشاشة ما زالت مفتوحة' }
+  answer: 1
+  why: { en: 'That is a normal case, so always handle it.', ar: 'هذه حالة عادية، فتعامل معها دائمًا.' }

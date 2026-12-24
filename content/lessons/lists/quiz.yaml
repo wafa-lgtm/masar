@@ -1,0 +1,11 @@
+- q: { en: 'Why `ListView.builder` for a long list?', ar: 'لماذا `ListView.builder` للقائمة الطويلة؟' }
+  options:
+    - { en: 'It sorts the items', ar: 'لأنها ترتب العناصر' }
+    - { en: 'It builds only the rows that are visible', ar: 'لأنها تبني الصفوف الظاهرة فقط' }
+    - { en: 'It saves them on the phone', ar: 'لأنها تحفظها على الهاتف' }
+  answer: 1
+  why: { en: 'Rows are made as they scroll in, and dropped as they leave.', ar: 'تُنشأ الصفوف عند ظهورها وتُحذف عند خروجها.' }
+- q: { en: 'After deleting the first row, a tick jumps to a different task. What helps?', ar: 'بعد حذف الصف الأول قفزت علامة الصح إلى مهمة أخرى. ما الحل؟' }
+  options: ['`key: ValueKey(index)`', '`key: ValueKey(task.id)`', '`key: UniqueKey()`']
+  answer: 1
+  why: { en: 'The id stays with the task. An index changes when rows move, and a new unique key throws the state away each time.', ar: 'يبقى المعرّف مع المهمة. أما الموضع فيتغير عند تحرك الصفوف، والمفتاح الفريد الجديد يرمي الحالة في كل مرة.' }

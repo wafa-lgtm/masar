@@ -1,0 +1,20 @@
+- id: expand
+  title: { en: A bar that fills, ar: شريط يمتلئ }
+  task:
+    en: |
+      The progress bar jumps. Make it glide:
+
+      1. Use an `AnimatedContainer` that needs 300 milliseconds.
+      2. Every press adds 60 to its width, up to 240.
+    ar: |
+      يقفز شريط التقدم. اجعله ينزلق:
+
+      1. استخدم `AnimatedContainer` مدته 300 جزء من الثانية.
+      2. تضيف كل ضغطة 60 إلى عرضه حتى يصل إلى 240.
+  hints:
+    - { en: 'Rename `Container` and add `duration: const Duration(milliseconds: 300)`.', ar: 'غيّر اسم `Container` وأضف `duration: const Duration(milliseconds: 300)`.' }
+    - { en: 'To stop at 240: `if (width < 240) width += 60;`', ar: 'للتوقف عند 240: ‏`if (width < 240) width += 60;`' }
+  checks:
+    - { en: 'Uses an `AnimatedContainer` of 300 ms', ar: 'يستخدم `AnimatedContainer` مدته 300 جزء من الثانية' }
+    - { en: 'Is on its way shortly after a press', ar: 'يكون في منتصف الطريق بعد الضغطة بقليل' }
+    - { en: 'Stops at 240', ar: 'يتوقف عند 240' }

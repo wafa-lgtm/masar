@@ -1,0 +1,11 @@
+- q: { en: 'How should an app choose between a phone layout and a wide one?', ar: 'كيف يختار التطبيق بين تخطيط الهاتف والتخطيط العريض؟' }
+  options:
+    - { en: 'By the operating system', ar: 'حسب نظام التشغيل' }
+    - { en: 'By the width it has right now', ar: 'حسب العرض المتاح له الآن' }
+    - { en: 'By asking the user', ar: 'بسؤال المستخدم' }
+  answer: 1
+  why: { en: 'A browser window on a computer can be narrow, and a phone on its side can be wide.', ar: 'قد تكون نافذة المتصفح على الحاسوب ضيقة، وقد يكون الهاتف في الوضع الأفقي عريضًا.' }
+- q: { en: 'Which padding moves to the right side in an Arabic layout?', ar: 'أي مسافة تنتقل إلى الجهة اليمنى في التخطيط العربي؟' }
+  options: ['`EdgeInsets.only(left: 16)`', '`EdgeInsetsDirectional.only(start: 16)`']
+  answer: 1
+  why: { en: '`start` is where reading begins. `left` stays left in every language.', ar: '`start` هي حيث تبدأ القراءة، أما `left` فتبقى يسارًا في كل اللغات.' }

@@ -30,7 +30,7 @@ export const ADVICE: Advice[] = [
   },
   {
     id: 'unknown-name', codes: ['undefined_identifier', 'undefined_function', 'undefined_class', 'non_type_as_type_argument', 'creation_with_non_type', 'undefined_enum_constant'],
-    re: /Undefined name|isn't defined for the type '\w*Main|^.*Error: (Getter|Method|Type) not found|'[\w<>?]+' isn't a type/, lesson: 'variables',
+    re: /Undefined name|isn't defined for the type '\w*Main|(Getter|Setter|Method|Type) not found|'[\w<>?]+' isn't a type/, lesson: 'variables',
     title: { en: 'Dart does not know this name', ar: 'لا يعرف Dart هذا الاسم' },
     what: { en: 'The name is misspelled, lives in another scope, or comes from a library that is not imported.', ar: 'الاسم مكتوب خطأً، أو معرّف في نطاق آخر، أو يأتي من مكتبة لم تُستورَد.' },
     fix: { en: 'Check capital letters first: `print`, not `Print`. Then check that the variable is declared above, in the same block or an outer one, and that the import is there.', ar: 'ابدأ بالأحرف الكبيرة والصغيرة: `print` وليس `Print`. ثم تأكد أن المتغيّر معرّف قبل السطر في الكتلة نفسها أو في كتلة أعلى، وأن الاستيراد موجود.' },
@@ -252,5 +252,6 @@ export function explain(message: string, code?: string): Advice | undefined {
 
 /** Reads `lib/run/main.dart:3:8: Error: …` lines from a failed compilation. */
 export function parseCompileError(text: string): { file: string; line: number; column: number; message: string }[] {
-  return [...text.matchAll(/([\w./-]+\.dart):(\d+):(\d+): Error: ([^\n]*)/g)].map((m) => ({ file: m[1].split('/').pop()!, line: +m[2], column: +m[3], message: m[4] }));
+  return [...text.matchAll(/([\w./-]+\.dart):(\d+):(\d+): Error: ([^\n]*)/g)].map((m) => ({ file: m[1].split('/').pop()!, line: +m[2], column: +m[3], message: m[4] }))
+    .filter((e, i, all) => i === all.findIndex((x) => x.file === e.file && x.line === e.line && x.message === e.message));
 }

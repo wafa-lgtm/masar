@@ -1,0 +1,23 @@
+- id: tasks
+  title: { en: A list you can tick, ar: قائمة يمكن التأشير عليها }
+  task:
+    en: |
+      Show `tasks` in a `ListView.builder` of `CheckboxListTile`s:
+
+      1. One row for each task, with its name as the title.
+      2. Ticking a row marks the task as done. Ticking again undoes it.
+      3. The app bar shows how many are left, such as `3 left`.
+    ar: |
+      اعرض `tasks` في `ListView.builder` من عناصر `CheckboxListTile`:
+
+      1. صف لكل مهمة، وعنوانه اسمها.
+      2. التأشير على صف يجعل مهمته منجزة، والتأشير مرة أخرى يتراجع.
+      3. يعرض الشريط العلوي عدد المهام الباقية مثل `3 left`.
+  hints:
+    - { en: '`CheckboxListTile(title: …, value: task.done, onChanged: …)`', ar: '`CheckboxListTile(title: …, value: task.done, onChanged: …)`' }
+    - { en: '`onChanged: (v) => setState(() => task.done = v ?? false)`', ar: '`onChanged: (v) => setState(() => task.done = v ?? false)`' }
+    - { en: 'Don’t store the number. Calculate it in `build`: `tasks.where((t) => !t.done).length`.', ar: 'لا تخزّن العدد، بل احسبه في `build`: ‏`tasks.where((t) => !t.done).length`.' }
+  checks:
+    - { en: 'Three rows, `3 left`', ar: 'ثلاثة صفوف و`3 left`' }
+    - { en: 'Ticking one gives `2 left` and a tick', ar: 'التأشير على واحد يعطي `2 left` وعلامة صح' }
+    - { en: 'Ticking it again gives `3 left`', ar: 'التأشير عليه مجددًا يعطي `3 left`' }

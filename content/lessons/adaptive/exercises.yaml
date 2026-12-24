@@ -1,0 +1,28 @@
+- id: columns
+  title: { en: As many columns as fit, ar: أعمدة بقدر المساحة }
+  task:
+    en: |
+      Write `columnsFor(width)`. A tile needs at least 160, and there is always at least one column and never more than 6. Then use it in the grid through a `LayoutBuilder`.
+
+      | Width | Columns |
+      |---|---|
+      | 120 | 1 |
+      | 393 | 2 |
+      | 800 | 5 |
+      | 2000 | 6 |
+    ar: |
+      اكتب `columnsFor(width)`. تحتاج البلاطة إلى 160 على الأقل، ويوجد دائمًا عمود واحد على الأقل ولا يزيد العدد على 6. ثم استخدمها في الشبكة بواسطة `LayoutBuilder`.
+
+      | العرض | الأعمدة |
+      |---|---|
+      | 120 | 1 |
+      | 393 | 2 |
+      | 800 | 5 |
+      | 2000 | 6 |
+  hints:
+    - { en: '`width ~/ 160` gives the whole number of tiles that fit.', ar: 'تعطي `width ~/ 160` عدد البلاطات الكاملة التي تتسع.' }
+    - { en: 'Every number has `clamp(low, high)`: `(width ~/ 160).clamp(1, 6)`', ar: 'لكل عدد الدالة `clamp(low, high)`: ‏`(width ~/ 160).clamp(1, 6)`' }
+    - { en: 'Wrap the grid: `LayoutBuilder(builder: (context, c) => GridView.count(crossAxisCount: columnsFor(c.maxWidth), …))`', ar: 'لفّ الشبكة: `LayoutBuilder(builder: (context, c) => GridView.count(crossAxisCount: columnsFor(c.maxWidth), …))`' }
+  checks:
+    - { en: '`columnsFor` matches the table', ar: '`columnsFor` تطابق الجدول' }
+    - { en: 'The grid uses the number that fits its real width', ar: 'تستخدم الشبكة العدد المناسب لعرضها الحقيقي' }

@@ -1,0 +1,11 @@
+- q: { en: 'What does a `validator` return when the input is fine?', ar: 'ماذا يعيد `validator` عندما يكون الإدخال سليمًا؟' }
+  options: ['`true`', '`null`', "`''`"]
+  answer: 1
+  why: { en: 'Any text counts as an error message, even an empty one.', ar: 'أي نص يُعد رسالة خطأ، حتى النص الفارغ.' }
+- q: { en: 'Why call `dispose()` on a `TextEditingController`?', ar: 'لماذا نستدعي `dispose()` على `TextEditingController`؟' }
+  options:
+    - { en: 'To clear the text', ar: 'لمسح النص' }
+    - { en: 'To free what it holds when the screen is gone', ar: 'لتحرير ما يحتفظ به بعد زوال الشاشة' }
+    - { en: 'To hide the keyboard', ar: 'لإخفاء لوحة المفاتيح' }
+  answer: 1
+  why: { en: 'Otherwise it lives on after the screen, and memory use grows each time the screen opens.', ar: 'وإلا بقي بعد زوال الشاشة وزاد استهلاك الذاكرة مع كل فتح لها.' }

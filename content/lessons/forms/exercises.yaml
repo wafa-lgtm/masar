@@ -1,0 +1,24 @@
+- id: search
+  title: { en: Search as you type, ar: بحث أثناء الكتابة }
+  task:
+    en: |
+      The list shows all cities. Make the text field filter it:
+
+      1. While the user types, only cities that **contain** the text stay, in any mix of capital and small letters.
+      2. When nothing matches, show the text `No city found`.
+      3. The clear button (`Icons.clear`) empties the field and brings all cities back.
+    ar: |
+      تعرض القائمة كل المدن. اجعل حقل النص يصفّيها:
+
+      1. أثناء الكتابة تبقى فقط المدن التي **تحتوي** على النص، مهما كانت حالة الأحرف.
+      2. إن لم يطابق شيء فاعرض النص `No city found`.
+      3. زر المسح (`Icons.clear`) يفرغ الحقل ويعيد كل المدن.
+  hints:
+    - { en: 'With `onChanged: (_) => setState(() {})` the screen is rebuilt for each letter, and `build` can read `_text.text`.', ar: 'مع `onChanged: (_) => setState(() {})` تُبنى الشاشة مع كل حرف، وتستطيع `build` قراءة `_text.text`.' }
+    - { en: 'Compare in small letters: `city.toLowerCase().contains(query.toLowerCase())`', ar: 'قارن بالأحرف الصغيرة: `city.toLowerCase().contains(query.toLowerCase())`' }
+    - { en: '`_text.clear()` does not call `onChanged`, so put it into a `setState`.', ar: 'لا تستدعي `_text.clear()` الدالة `onChanged`، لذا ضعها داخل `setState`.' }
+  checks:
+    - { en: 'Typing `an` leaves Amman and Oran', ar: 'كتابة `an` تبقي Amman وOran' }
+    - { en: 'Capital letters make no difference', ar: 'لا فرق بين الأحرف الكبيرة والصغيرة' }
+    - { en: 'Says `No city found`', ar: 'يقول `No city found`' }
+    - { en: 'The clear button brings all five back', ar: 'زر المسح يعيد المدن الخمس' }

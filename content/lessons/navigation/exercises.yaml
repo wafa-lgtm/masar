@@ -1,0 +1,25 @@
+- id: pick
+  title: { en: Pick a size, ar: اختر المقاس }
+  task:
+    en: |
+      The order page must open `SizePage` and use its answer:
+
+      1. `Choose a size` opens `SizePage`.
+      2. Pressing `Small` or `Large` closes it and returns that text.
+      3. The order page then shows `Size: Large`.
+      4. If the user goes back without a choice, the earlier size stays.
+    ar: |
+      يجب أن تفتح صفحة الطلب `SizePage` وتستخدم جوابها:
+
+      1. يفتح `Choose a size` الصفحة `SizePage`.
+      2. الضغط على `Small` أو `Large` يغلقها ويعيد ذلك النص.
+      3. تعرض صفحة الطلب بعدها `Size: Large`.
+      4. إن عاد المستخدم دون اختيار يبقى المقاس السابق.
+  hints:
+    - { en: 'Make the function `async`: `final size = await Navigator.push<String>(…);`', ar: 'اجعل الدالة `async`: ‏`final size = await Navigator.push<String>(…);`' }
+    - { en: 'In `SizePage`: `onTap: () => Navigator.pop(context, size)`', ar: 'في `SizePage`: ‏`onTap: () => Navigator.pop(context, size)`' }
+    - { en: '`if (size == null || !mounted) return;` takes care of the fourth point.', ar: '`if (size == null || !mounted) return;` تتكفل بالنقطة الرابعة.' }
+  checks:
+    - { en: 'The button opens `SizePage`', ar: 'الزر يفتح `SizePage`' }
+    - { en: 'Choosing `Large` shows `Size: Large`', ar: 'اختيار `Large` يعرض `Size: Large`' }
+    - { en: 'Going back keeps the size', ar: 'الرجوع يبقي المقاس' }
