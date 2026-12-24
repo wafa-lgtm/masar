@@ -1,0 +1,41 @@
+{
+  "name": "masar",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Learn Flutter from zero, in English and Arabic, with a real Dart and Flutter compiler in the page.",
+  "scripts": {
+    "setup": "node tools/build-sdk.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:content": "node tools/check-content.mjs",
+    "check:exercises": "node tools/check-exercises.mjs"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/readex-pro": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@lezer/highlight": "^1.2.5",
+    "@preact/signals": "^2.12.0",
+    "marked": "^18.4.4",
+    "preact": "^11.3.0"
+  }
+}
