@@ -1,0 +1,14 @@
+- q: { en: 'You have only a Windows computer. Can you publish an iPhone app?', ar: 'لديك حاسوب Windows فقط. هل تستطيع نشر تطبيق iPhone؟' }
+  options:
+    - { en: 'No, never', ar: 'لا، أبدًا' }
+    - { en: 'Yes, with a Mac in the cloud for the build', ar: 'نعم، باستخدام جهاز Mac في السحابة للبناء' }
+    - { en: 'Yes, directly with `flutter build ipa`', ar: 'نعم، مباشرة بواسطة `flutter build ipa`' }
+  answer: 1
+  why: { en: 'The build needs Xcode, but it does not have to be your own Mac.', ar: 'يحتاج البناء إلى Xcode لكن ليس بالضرورة على جهاز Mac تملكه.' }
+- q: { en: 'The app closes at once when it opens the camera on an iPhone. What is missing?', ar: 'يُغلق التطبيق فورًا عند فتح الكاميرا على iPhone. ما الناقص؟' }
+  options:
+    - { en: 'A sentence with the reason in `Info.plist`', ar: 'جملة تذكر السبب في `Info.plist`' }
+    - { en: '`setState`', ar: '`setState`' }
+    - { en: 'A paid account', ar: 'حساب مدفوع' }
+  answer: 0
+  why: { en: 'iOS ends every app that asks for something private without giving a reason.', ar: 'يُنهي iOS كل تطبيق يطلب شيئًا خاصًا دون ذكر السبب.' }

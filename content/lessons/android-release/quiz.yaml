@@ -1,0 +1,15 @@
+- q: { en: 'Which file do you upload to Google Play?', ar: 'أي ملف ترفعه إلى Google Play؟' }
+  options: ['`.apk`', '`.aab`', '`.jks`']
+  answer: 1
+  why: { en: 'From the app bundle, the store makes a small package for each kind of phone.', ar: 'يصنع المتجر من هذه الحزمة ملفًا صغيرًا لكل نوع من الهواتف.' }
+- q: { en: 'You uploaded `1.0.0+3`. The store refuses your next file `1.0.1+3`. Why?', ar: 'رفعت `1.0.0+3` ثم رفض المتجر ملفك التالي `1.0.1+3`. لماذا؟' }
+  options:
+    - { en: 'The number after the plus must go up', ar: 'يجب أن يزيد الرقم بعد علامة الزائد' }
+    - { en: 'Versions must be whole numbers', ar: 'يجب أن تكون الإصدارات أعدادًا صحيحة' }
+    - { en: 'You have to wait a day', ar: 'عليك الانتظار يومًا' }
+  answer: 0
+  why: { en: 'The store looks only at this number to know which file is newer.', ar: 'ينظر المتجر إلى هذا الرقم وحده ليعرف أي ملف أحدث.' }
+- q: { en: 'What may never go into your Git repository?', ar: 'ما الذي يجب ألا يدخل مستودع Git أبدًا؟' }
+  options: ['`pubspec.lock`', '`AndroidManifest.xml`', '`key.properties`']
+  answer: 2
+  why: { en: 'It holds the passwords of your signing key.', ar: 'يحتوي على كلمات مرور مفتاح التوقيع.' }

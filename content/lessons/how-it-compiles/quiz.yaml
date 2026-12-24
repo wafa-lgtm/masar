@@ -1,0 +1,17 @@
+- q: { en: 'Why is hot reload not available in release mode?', ar: 'لماذا لا تتوفر إعادة التحميل السريعة في وضع الإصدار؟' }
+  options:
+    - { en: 'It was forgotten', ar: 'نسيها المطورون' }
+    - { en: 'The code was compiled ahead of time, and the running app has no compiler', ar: 'تُرجم الكود مسبقًا ولا يوجد مترجم داخل التطبيق العامل' }
+    - { en: 'Release mode is too slow', ar: 'وضع الإصدار بطيء جدًا' }
+  answer: 1
+  why: { en: 'Debug mode carries a JIT compiler that takes in new code. Release has finished machine code.', ar: 'يحمل وضع التصحيح مترجم JIT يستقبل كودًا جديدًا، أما الإصدار ففيه كود آلة جاهز.' }
+- q: { en: 'The message starts with `FAILURE: Build failed with an exception`. Who is speaking?', ar: 'تبدأ الرسالة بـ `FAILURE: Build failed with an exception`. من المتكلم؟' }
+  options: ['Dart', 'Gradle', 'Xcode']
+  answer: 1
+  why: { en: 'Gradle builds the Android part. So look in the `android` folder, not in your Dart code.', ar: 'يبني Gradle جزء Android، فابحث في مجلد `android` لا في كود Dart.' }
+- q: { en: '`assert(saveFile());` works in debug. What happens in release?', ar: 'تعمل `assert(saveFile());` في وضع التصحيح. ماذا يحدث في الإصدار؟' }
+  options:
+    - { en: 'The same', ar: 'الشيء نفسه' }
+    - { en: 'The file is never saved', ar: 'لا يُحفظ الملف أبدًا' }
+  answer: 1
+  why: { en: 'Assertions are removed from release builds, with everything inside them.', ar: 'تُحذف عبارات assert من نسخ الإصدار مع كل ما بداخلها.' }

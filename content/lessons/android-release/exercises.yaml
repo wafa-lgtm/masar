@@ -1,0 +1,32 @@
+- id: version
+  title: { en: The next version number, ar: رقم الإصدار التالي }
+  task:
+    en: |
+      Write `nextVersion(version, part)`. `part` is `'major'`, `'minor'` or `'patch'`.
+
+      | From | Part | To |
+      |---|---|---|
+      | `1.4.2+17` | `patch` | `1.4.3+18` |
+      | `1.4.2+17` | `minor` | `1.5.0+18` |
+      | `1.4.2+17` | `major` | `2.0.0+18` |
+
+      The build number after `+` always goes up by one.
+    ar: |
+      اكتب `nextVersion(version, part)`. قيمة `part` هي `'major'` أو `'minor'` أو `'patch'`.
+
+      | من | الجزء | إلى |
+      |---|---|---|
+      | `1.4.2+17` | `patch` | `1.4.3+18` |
+      | `1.4.2+17` | `minor` | `1.5.0+18` |
+      | `1.4.2+17` | `major` | `2.0.0+18` |
+
+      يزيد رقم البناء بعد `+` دائمًا بواحد.
+  hints:
+    - { en: 'Split at every non-digit: `version.split(RegExp(r''[.+]'')).map(int.parse).toList()`', ar: 'قسّم عند كل ما ليس رقمًا: `version.split(RegExp(r''[.+]'')).map(int.parse).toList()`' }
+    - { en: 'Take it apart with a pattern: `final [major, minor, patch, build] = …;`', ar: 'فكّكه بنمط: `final [major, minor, patch, build] = …;`' }
+    - { en: 'A `switch` expression on `part` returns the first three numbers.', ar: 'يعيد تعبير `switch` على `part` الأرقام الثلاثة الأولى.' }
+  checks:
+    - { en: '`patch`', ar: '`patch`' }
+    - { en: '`minor` sets the patch number to 0', ar: '`minor` تصفّر رقم patch' }
+    - { en: '`major` sets both to 0', ar: '`major` تصفّر الرقمين' }
+    - { en: 'Works with numbers of two digits', ar: 'تعمل مع الأعداد من رقمين' }

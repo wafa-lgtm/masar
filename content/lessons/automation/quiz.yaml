@@ -1,0 +1,14 @@
+- q: { en: 'Where does the password of your signing key go in GitHub Actions?', ar: 'أين توضع كلمة مرور مفتاح التوقيع في GitHub Actions؟' }
+  options:
+    - { en: 'In the workflow file', ar: 'في ملف سير العمل' }
+    - { en: 'In the repository’s secrets', ar: 'في أسرار المستودع' }
+    - { en: 'In a comment', ar: 'في تعليق' }
+  answer: 1
+  why: { en: 'Anyone who can read the repository can read the file, but not the secrets.', ar: 'كل من يستطيع قراءة المستودع يقرأ الملف، لكنه لا يقرأ الأسرار.' }
+- q: { en: 'What do you gain when `flutter test` runs with every push?', ar: 'ماذا تكسب عندما يعمل `flutter test` مع كل push؟' }
+  options:
+    - { en: 'You learn at once which change broke something', ar: 'تعرف فورًا أي تغيير عطّل شيئًا' }
+    - { en: 'The app gets smaller', ar: 'يصبح التطبيق أصغر' }
+    - { en: 'You no longer need tests', ar: 'لا تعود بحاجة إلى الاختبارات' }
+  answer: 0
+  why: { en: 'A bug found after ten lines is easy. After ten days it is not.', ar: 'الخطأ الذي يُكتشف بعد عشرة أسطر سهل، وبعد عشرة أيام ليس كذلك.' }

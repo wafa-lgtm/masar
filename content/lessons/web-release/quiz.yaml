@@ -1,0 +1,11 @@
+- q: { en: 'Your repository is called `notes`. Which base href does GitHub Pages need?', ar: 'اسم مستودعك `notes`. أي base href تحتاجه GitHub Pages؟' }
+  options: ['`/`', '`notes`', '`/notes/`']
+  answer: 2
+  why: { en: 'The app lies in a subfolder with the name of the repository, and both slashes are required.', ar: 'يقع التطبيق في مجلد فرعي باسم المستودع، والشرطتان مطلوبتان.' }
+- q: { en: 'Which project suits Flutter on the web least?', ar: 'أي مشروع أقل ملاءمة لـ Flutter على الويب؟' }
+  options:
+    - { en: 'A drawing tool', ar: 'أداة رسم' }
+    - { en: 'A blog that should be found through search', ar: 'مدونة يجب أن تظهر في البحث' }
+    - { en: 'A dashboard for a team', ar: 'لوحة معلومات لفريق' }
+  answer: 1
+  why: { en: 'Search engines want text in HTML, and Flutter paints pixels.', ar: 'تريد محركات البحث نصًا في HTML، بينما يرسم Flutter وحدات بكسل.' }

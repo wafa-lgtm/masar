@@ -1,0 +1,13 @@
+- q: { en: 'You sent a friend the `.exe`, and it does not start. Why?', ar: 'أرسلت إلى صديق ملف `.exe` ولم يعمل. لماذا؟' }
+  options:
+    - { en: 'The files next to it are missing', ar: 'الملفات التي بجانبه ناقصة' }
+    - { en: 'Your friend needs Flutter', ar: 'يحتاج صديقك إلى Flutter' }
+    - { en: 'Windows apps only work in the Store', ar: 'تطبيقات Windows تعمل عبر المتجر فقط' }
+  answer: 0
+  why: { en: 'The engine is a `.dll`, and your pictures are in `data`. Send the whole folder.', ar: 'المحرك ملف `.dll` وصورك في المجلد `data`. أرسل المجلد كله.' }
+- q: { en: 'Can you build a Windows app on Linux with Flutter?', ar: 'هل تستطيع بناء تطبيق Windows على Linux باستخدام Flutter؟' }
+  options:
+    - { en: 'Yes', ar: 'نعم' }
+    - { en: 'No, but a Windows machine in the cloud can do it', ar: 'لا، لكن جهاز Windows في السحابة يستطيع ذلك' }
+  answer: 1
+  why: { en: 'Each desktop system needs its own build tools.', ar: 'يحتاج كل نظام سطح مكتب إلى أدوات البناء الخاصة به.' }
