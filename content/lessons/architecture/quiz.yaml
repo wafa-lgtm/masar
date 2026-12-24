@@ -1,0 +1,14 @@
+- q: { en: 'A button should delete a task on the server. What does the widget call?', ar: 'يجب أن يحذف زر مهمة على الخادم. ماذا يستدعي العنصر؟' }
+  options:
+    - { en: 'The HTTP service directly', ar: 'خدمة HTTP مباشرة' }
+    - { en: 'Its view model', ar: 'نموذج العرض الخاص به' }
+    - { en: 'The database', ar: 'قاعدة البيانات' }
+  answer: 1
+  why: { en: 'The view model passes it on to the repository. So the widget stays simple, and the rule has one home.', ar: 'يمرره نموذج العرض إلى المستودع، فيبقى العنصر بسيطًا وتعيش القاعدة في مكان واحد.' }
+- q: { en: 'What does dependency injection gain you?', ar: 'ماذا تكسب من حقن الاعتماديات؟' }
+  options:
+    - { en: 'The app starts faster', ar: 'يبدأ التطبيق أسرع' }
+    - { en: 'In a test you can hand in a fake', ar: 'تستطيع في الاختبار تمرير نسخة وهمية' }
+    - { en: 'Fewer files', ar: 'ملفات أقل' }
+  answer: 1
+  why: { en: 'A class that receives its helpers does not care whether they are real.', ar: 'الصنف الذي يستلم مساعديه لا يهمه إن كانوا حقيقيين.' }

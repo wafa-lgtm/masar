@@ -1,0 +1,27 @@
+- id: cart
+  title: { en: A store of favourites, ar: مخزن المفضلة }
+  task:
+    en: |
+      Finish the class `Favorites`, then connect the screen to it:
+
+      1. `toggle(name)` adds the name, or removes it if it is already there, and tells the listeners.
+      2. `contains(name)` answers `true` or `false`.
+      3. The app bar shows `Favorites: 1` and follows every change. The hearts do too.
+
+      Use a `ListenableBuilder`, not `setState`.
+    ar: |
+      أكمل الصنف `Favorites` ثم اربط الشاشة به:
+
+      1. تضيف `toggle(name)` الاسم، أو تحذفه إن كان موجودًا، وتخبر المستمعين.
+      2. تجيب `contains(name)` بـ `true` أو `false`.
+      3. يعرض الشريط العلوي `Favorites: 1` ويتبع كل تغيير، وكذلك القلوب.
+
+      استخدم `ListenableBuilder` لا `setState`.
+  hints:
+    - { en: '`Set.add` returns `false` if the value was already there: `if (!_names.add(name)) _names.remove(name);`', ar: 'تعيد `Set.add` القيمة `false` إن كان العنصر موجودًا: `if (!_names.add(name)) _names.remove(name);`' }
+    - { en: 'Don’t forget `notifyListeners();` at the end of `toggle`.', ar: 'لا تنسَ `notifyListeners();` في نهاية `toggle`.' }
+    - { en: 'Simplest: put the whole `Scaffold` inside `ListenableBuilder(listenable: favorites, builder: (context, child) => …)`.', ar: 'الأبسط: ضع `Scaffold` كله داخل `ListenableBuilder(listenable: favorites, builder: (context, child) => …)`.' }
+  checks:
+    - { en: '`toggle` adds and removes', ar: '`toggle` تضيف وتحذف' }
+    - { en: '`toggle` tells the listeners', ar: '`toggle` تخبر المستمعين' }
+    - { en: 'The number and the heart follow a press', ar: 'يتبع العدد والقلب الضغطة' }

@@ -1,0 +1,28 @@
+- id: vm
+  title: { en: A view model with every case, ar: نموذج عرض بكل الحالات }
+  task:
+    en: |
+      Finish `load` in `ProfileViewModel`. `state` starts as `Loading` and becomes `Ready` with the name, or `Failed` with the text `Please try again`.
+
+      Then finish `describe`, using one `switch` without a default case:
+
+      - `Loading` → `Loading…`
+      - `Ready` → `Hello, Lina`
+      - `Failed` → the message
+    ar: |
+      أكمل `load` في `ProfileViewModel`. تبدأ `state` بـ `Loading` وتصبح `Ready` مع الاسم، أو `Failed` مع النص `Please try again`.
+
+      ثم أكمل `describe` بواسطة `switch` واحد بلا حالة افتراضية:
+
+      - ‏`Loading` ← ‏`Loading…`
+      - ‏`Ready` ← ‏`Hello, Lina`
+      - ‏`Failed` ← الرسالة نفسها
+  hints:
+    - { en: 'Set `state = Loading();` first, so that a second call shows loading again.', ar: 'ابدأ بـ `state = Loading();` ليعرض الاستدعاء الثاني التحميل من جديد.' }
+    - { en: '`try { state = Ready(await _repository.name()); } catch (_) { state = Failed(''Please try again''); }`', ar: '`try { state = Ready(await _repository.name()); } catch (_) { state = Failed(''Please try again''); }`' }
+    - { en: '`switch (state) { Loading() => …, Ready(:final name) => …, Failed(:final message) => … }`', ar: '`switch (state) { Loading() => …, Ready(:final name) => …, Failed(:final message) => … }`' }
+  checks:
+    - { en: 'Is `Loading` while waiting', ar: 'تكون `Loading` أثناء الانتظار' }
+    - { en: 'Ends in `Ready` with the name', ar: 'تنتهي بـ `Ready` مع الاسم' }
+    - { en: 'An exception ends in `Failed`', ar: 'الاستثناء ينتهي بـ `Failed`' }
+    - { en: '`describe` knows all three', ar: '`describe` تعرف الحالات الثلاث' }

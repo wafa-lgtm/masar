@@ -1,0 +1,23 @@
+- id: save
+  title: { en: Settings that survive, ar: إعدادات تبقى }
+  task:
+    en: |
+      `KeyValueStore` keeps only text, like many real stores. Finish `Settings`:
+
+      1. `save(store)` writes the whole object as one JSON text under the key `settings`.
+      2. `Settings.load(store)` reads it back.
+      3. If there is nothing, or the text is broken, `load` returns the defaults and does not throw.
+    ar: |
+      يحفظ `KeyValueStore` نصوصًا فقط مثل كثير من المخازن الحقيقية. أكمل `Settings`:
+
+      1. تكتب `save(store)` الكائن كله كنص JSON واحد تحت المفتاح `settings`.
+      2. تعيد `Settings.load(store)` قراءته.
+      3. إن لم يوجد شيء أو كان النص تالفًا تعيد `load` القيم الافتراضية ولا ترمي استثناءً.
+  hints:
+    - { en: '`await store.write(''settings'', jsonEncode({''dark'': dark, ''fontSize'': fontSize}));`', ar: '`await store.write(''settings'', jsonEncode({''dark'': dark, ''fontSize'': fontSize}));`' }
+    - { en: 'A broken text makes `jsonDecode` throw a `FormatException`. Catch it.', ar: 'يجعل النص التالف `jsonDecode` ترمي `FormatException`، فالتقطه.' }
+    - { en: 'First: `final text = await store.read(''settings''); if (text == null) return const Settings();`', ar: 'أولًا: `final text = await store.read(''settings''); if (text == null) return const Settings();`' }
+  checks:
+    - { en: 'An empty store gives the defaults', ar: 'المخزن الفارغ يعطي القيم الافتراضية' }
+    - { en: 'Saved settings come back', ar: 'تعود الإعدادات المحفوظة' }
+    - { en: 'Broken text gives the defaults', ar: 'النص التالف يعطي القيم الافتراضية' }

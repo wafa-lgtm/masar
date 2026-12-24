@@ -1,0 +1,28 @@
+- id: parse
+  title: { en: Weather from the server, ar: الطقس من الخادم }
+  task:
+    en: |
+      The server sends this:
+
+      ```json
+      {"city": "Doha", "days": [{"day": "Mon", "max": 38}, {"day": "Tue", "max": 39.5}]}
+      ```
+
+      Finish both `fromJson` constructors. `max` is a `double`, though the server sometimes sends a whole number. If `days` is missing, the list is empty.
+    ar: |
+      يرسل الخادم هذا:
+
+      ```json
+      {"city": "Doha", "days": [{"day": "Mon", "max": 38}, {"day": "Tue", "max": 39.5}]}
+      ```
+
+      أكمل المُنشئَين `fromJson`. نوع `max` هو `double` مع أن الخادم يرسل أحيانًا عددًا صحيحًا. وإن كانت `days` ناقصة تكون القائمة فارغة.
+  hints:
+    - { en: '`(json[''max''] as num).toDouble()` accepts 38 and 39.5.', ar: 'تقبل `(json[''max''] as num).toDouble()` القيمتين 38 و39.5.' }
+    - { en: 'For a missing list: `json[''days''] as List<dynamic>? ?? []`', ar: 'للقائمة الناقصة: `json[''days''] as List<dynamic>? ?? []`' }
+    - { en: '`[for (final d in …) Day.fromJson(d as Map<String, dynamic>)]`', ar: '`[for (final d in …) Day.fromJson(d as Map<String, dynamic>)]`' }
+  checks:
+    - { en: 'Reads the city', ar: 'يقرأ المدينة' }
+    - { en: 'Reads both days', ar: 'يقرأ اليومين' }
+    - { en: 'Accepts whole and decimal numbers', ar: 'يقبل الأعداد الصحيحة والعشرية' }
+    - { en: 'Missing `days` give an empty list', ar: 'غياب `days` يعطي قائمة فارغة' }

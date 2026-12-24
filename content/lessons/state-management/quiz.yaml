@@ -1,0 +1,15 @@
+- q: { en: 'A panel is open or closed, and only one widget cares. What do you use?', ar: 'لوحة مفتوحة أو مغلقة ولا تهم إلا عنصرًا واحدًا. ماذا تستخدم؟' }
+  options: ['`setState`', '`flutter_bloc`', '`flutter_riverpod`']
+  answer: 0
+  why: { en: 'Local state may stay local. Shared state needs more.', ar: 'الحالة المحلية تبقى محلية، أما المشتركة فتحتاج إلى أكثر.' }
+- q: { en: 'With `provider`, which belongs in `onPressed`?', ar: 'مع `provider`، أيهما مكانه في `onPressed`؟' }
+  options: ['`context.watch<Cart>()`', '`context.read<Cart>()`']
+  answer: 1
+  why: { en: '`watch` signs the widget up for changes, which makes sense only while building. A button just calls something.', ar: 'تسجّل `watch` العنصر لمتابعة التغييرات، ولا معنى لذلك إلا أثناء البناء. أما الزر فيستدعي شيئًا فقط.' }
+- q: { en: 'You changed a list inside a `ChangeNotifier`, but the screen stays the same. Why?', ar: 'غيّرت قائمة داخل `ChangeNotifier` لكن الشاشة بقيت كما هي. لماذا؟' }
+  options:
+    - { en: '`notifyListeners()` was not called', ar: 'لم تُستدعَ `notifyListeners()`' }
+    - { en: 'The list must be `const`', ar: 'يجب أن تكون القائمة `const`' }
+    - { en: 'Lists cannot be used there', ar: 'لا يمكن استخدام القوائم هناك' }
+  answer: 0
+  why: { en: 'Nobody watches your variables. You have to say that something changed.', ar: 'لا أحد يراقب متغيراتك. عليك أن تعلن أن شيئًا تغيّر.' }

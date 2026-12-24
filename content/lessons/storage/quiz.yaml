@@ -1,0 +1,11 @@
+- q: { en: 'Where does a login token belong?', ar: 'أين مكان رمز الدخول؟' }
+  options: ['`shared_preferences`', '`flutter_secure_storage`', '`pubspec.yaml`']
+  answer: 1
+  why: { en: 'It uses the system’s own safe. `shared_preferences` is a plain file.', ar: 'تستخدم خزنة النظام نفسه، أما `shared_preferences` فملف عادي.' }
+- q: { en: 'You add a column to a table and release an update. What else do you need?', ar: 'أضفت عمودًا إلى جدول وأصدرت تحديثًا. ماذا تحتاج أيضًا؟' }
+  options:
+    - { en: 'A migration for the data that is already on phones', ar: 'ترحيل للبيانات الموجودة على الهواتف' }
+    - { en: 'Nothing', ar: 'لا شيء' }
+    - { en: 'Ask everyone to install the app again', ar: 'أن تطلب من الجميع إعادة تثبيت التطبيق' }
+  answer: 0
+  why: { en: 'Without it, the new code meets an old table and fails.', ar: 'بدونه يقابل الكود الجديد جدولًا قديمًا ويفشل.' }

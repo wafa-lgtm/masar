@@ -1,0 +1,21 @@
+- q: { en: 'Where do you create the `Future` for a `FutureBuilder`?', ar: 'أين تنشئ الـ `Future` الخاص بـ `FutureBuilder`؟' }
+  options:
+    - { en: 'Right inside `build`', ar: 'داخل `build` مباشرة' }
+    - { en: 'In `initState`, kept in a field', ar: 'في `initState` مع حفظه في حقل' }
+    - { en: 'In `main`', ar: 'في `main`' }
+  answer: 1
+  why: { en: 'In `build`, each rebuild would start the request again.', ar: 'داخل `build` تبدأ كل إعادة بناء الطلب من جديد.' }
+- q: { en: 'Your web app shows `XMLHttpRequest error`, while the phone app works. What is likely?', ar: 'يعرض تطبيق الويب `XMLHttpRequest error` بينما يعمل تطبيق الهاتف. ما السبب المرجّح؟' }
+  options:
+    - { en: 'The server does not allow your web address (CORS)', ar: 'الخادم لا يسمح بعنوان موقعك (CORS)' }
+    - { en: '`setState` is missing', ar: '`setState` ناقصة' }
+    - { en: 'JSON does not work on the web', ar: 'JSON لا يعمل على الويب' }
+  answer: 0
+  why: { en: 'Browsers enforce this rule, phones don’t. It is changed on the server.', ar: 'تفرض المتصفحات هذه القاعدة ولا تفرضها الهواتف، وتغييرها يكون على الخادم.' }
+- q: { en: 'Where does a secret API key belong?', ar: 'أين مكان مفتاح API السري؟' }
+  options:
+    - { en: 'In a `const` in the app', ar: 'في `const` داخل التطبيق' }
+    - { en: 'In `pubspec.yaml`', ar: 'في `pubspec.yaml`' }
+    - { en: 'On your own server', ar: 'على خادمك الخاص' }
+  answer: 2
+  why: { en: 'Everything inside an app can be read by its users.', ar: 'كل ما داخل التطبيق يستطيع المستخدمون قراءته.' }
