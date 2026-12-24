@@ -1,0 +1,147 @@
+// Lends the running toolchain to one editor at a time. A page can show many
+// runnable programs; the one the reader touched last owns the compiler.
+import { signal } from '@preact/signals';
+import { Engine, type ConsoleLine, type Sandbox, type Workspace } from './engine';
+import { EngineUnavailable, isDownloaded, pageBase, type Kind } from './sdk';
+import type { Diagnostic, LanguageClient } from './lsp';
+import checkSource from '../../content/harness/check.dart?raw';
+import uiSource from '../../content/harness/ui.dart?raw';
+
+export const FILE = 'lib/main.dart';
+const RUN = 'lib/run/';
+
+export interface Status { phase: 'idle' | 'download' | 'start' | 'ready' | 'error'; done: number; total: number; error?: string }
+export interface Owner { diagnostics(d: Diagnostic[]): void; lost(): void }
+export interface RunResult { ok: boolean; compileError?: string }
+
+declare global {
+  interface Window {
+    masarInstrument?: (s: string) => string; masarGuard?: (s: string) => string;
+    masarTraceRuntime?: string; masarGuardRuntime?: string;
+  }
+}
+
+let tracer: Promise<void> | undefined;
+function loadTracer() {
+  tracer ??= new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = pageBase + 'tracer/tracer.js';
+    s.onload = () => resolve();
+    s.onerror = () => { tracer = undefined; reject(new EngineUnavailable('missing')); };
+    document.head.append(s);
+  });
+  return tracer;
+}
+
+class Session {
+  status = signal<Status>({ phase: 'idle', done: 0, total: 1 });
+  engine?: Engine;
+  lsp?: LanguageClient;
+  private ws?: Workspace;
+  private starting?: Promise<void>;
+  private owner?: Owner;
+  private sandbox?: Sandbox;
+  private lspStart?: Promise<LanguageClient>;
+  private runs = 0;
+
+  constructor(readonly kind: Kind) {}
+
+  start(): Promise<void> {
+    this.starting ??= (async () => {
+      try {
+        const [engine] = await Promise.all([
+          Engine.start(this.kind, (phase, done = 0, total = 1) => { if (phase !== 'ready') this.status.value = { phase, done, total }; }),
+          loadTracer(),
+        ]);
+        this.engine = engine;
+        this.ws = await engine.workspace();
+        await Promise.all([
+          this.ws.write(RUN + 'guard.dart', window.masarGuardRuntime!),
+          this.ws.write(RUN + 'trace_runtime.dart', window.masarTraceRuntime!),
+          this.ws.write(RUN + 'check.dart', checkSource),
+          this.kind === 'flutter' && this.ws.write(RUN + 'ui.dart', uiSource),
+        ]);
+        this.status.value = { phase: 'ready', done: 1, total: 1 };
+      } catch (e) {
+        this.starting = undefined;
+        this.status.value = { phase: 'error', done: 0, total: 1, error: e instanceof EngineUnavailable ? e.reason : String((e as Error).message) };
+        throw e;
+      }
+    })();
+    return this.starting;
+  }
+
+  /** Gives the toolchain to [owner]; whoever had it before loses its running program. */
+  async claim(owner: Owner) {
+    await this.start();
+    if (this.owner === owner) return;
+    this.owner?.lost();
+    this.owner = owner;
+    await this.stop();
+  }
+  release(owner: Owner) { if (this.owner === owner) { this.owner = undefined; void this.stop(); } }
+
+  async analyze(owner: Owner, text: string) {
+    await this.claim(owner);
+    this.lspStart ??= this.ws!.languageClient();
+    this.lsp = await this.lspStart;
+    if (this.owner !== owner) return;
+    this.lsp.onDiagnostics(FILE, (d) => this.owner?.diagnostics(d));
+    this.lsp.sync(FILE, text);
+  }
+
+  async stop() {
+    this.runs++;
+    const s = this.sandbox;
+    this.sandbox = undefined;
+    await s?.close();
+  }
+
+  private async launch(owner: Owner, container: HTMLElement, entry: string, files: Record<string, string>, onLine: (l: ConsoleLine) => void): Promise<RunResult> {
+    await this.claim(owner);
+    await this.stop();
+    const run = this.runs;
+    for (const [name, text] of Object.entries(files)) await this.ws!.write(RUN + name, text);
+    const sandbox = await this.ws!.sandbox(container);
+    if (run !== this.runs) { await sandbox.close(); return { ok: false }; }
+    this.sandbox = sandbox;
+    sandbox.onConsole((l) => { if (this.sandbox === sandbox && !NOISE.test(l.message)) onLine(l); });
+    try {
+      await sandbox.run(RUN + entry, this.kind === 'flutter' ? 'flutter' : 'console');
+      return { ok: true };
+    } catch (e: any) {
+      if (e.code === 7101) return { ok: false, compileError: e.message };
+      if (this.sandbox !== sandbox || e.code === 7001) return { ok: false };
+      return { ok: true }; // main() threw; the console already has the message.
+    }
+  }
+
+  run(owner: Owner, container: HTMLElement, code: string, onLine: (l: ConsoleLine) => void) {
+    return this.launch(owner, container, 'main.dart', { 'main.dart': window.masarGuard?.(code) ?? code }, onLine);
+  }
+  async hotReload(code: string): Promise<RunResult> {
+    if (!this.sandbox) return { ok: false };
+    await this.ws!.write(RUN + 'main.dart', window.masarGuard?.(code) ?? code);
+    try { await this.sandbox.hotReload(); return { ok: true }; }
+    catch (e: any) {
+      if (e.code === 7101) return { ok: false, compileError: e.message };
+      await this.sandbox?.hotRestart().catch(() => {}); // Some edits cannot be reloaded in place.
+      return { ok: true };
+    }
+  }
+  async hotRestart() { await this.sandbox?.hotRestart(); }
+  async connectDevTools(port: MessagePort) { await this.sandbox?.connectService(port); }
+
+  check(owner: Owner, container: HTMLElement, code: string, check: string, onLine: (l: ConsoleLine) => void) {
+    return this.launch(owner, container, 'test.dart', { 'main.dart': window.masarGuard?.(code) ?? code, 'test.dart': check }, onLine);
+  }
+  trace(owner: Owner, container: HTMLElement, code: string, onLine: (l: ConsoleLine) => void) {
+    return this.launch(owner, container, 'main.dart', { 'main.dart': window.masarInstrument!(code) }, onLine);
+  }
+}
+
+const NOISE = /^(Starting application from main method in:|Injecting <script> tag|DDC is about to load|\[\.WebGL|Flutter Web Bootstrap)/;
+
+export const sessions: Record<Kind, Session> = { dart: new Session('dart'), flutter: new Session('flutter') };
+export { isDownloaded };
+export type { Kind };

@@ -1,0 +1,10 @@
+name: tracer
+description: Rewrites a Dart program so that it reports every step it takes.
+publish_to: none
+environment:
+  sdk: ^3.12.0
+dependencies:
+  analyzer: any
+dev_dependencies:
+  lints: any
+  test: any
