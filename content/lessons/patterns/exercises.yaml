@@ -1,0 +1,30 @@
+- id: shapes
+  title: { en: Delivery status, ar: حالة التوصيل }
+  task:
+    en: |
+      A parcel is `Packing`, `OnTheWay` (with the number of `stops` left) or `Delivered` (to a person, `to`). Complete `message` with a `switch`:
+
+      | Status | Text |
+      |---|---|
+      | `Packing` | `Being packed` |
+      | `OnTheWay`, 1 stop | `You are next` |
+      | `OnTheWay`, more | `3 stops away` |
+      | `Delivered` | `Given to Sara` |
+    ar: |
+      الطرد إما `Packing` أو `OnTheWay` (مع عدد المحطات الباقية `stops`) أو `Delivered` (إلى شخص هو `to`). أكمل `message` باستخدام `switch`:
+
+      | الحالة | النص |
+      |---|---|
+      | `Packing` | `Being packed` |
+      | `OnTheWay` ومحطة واحدة | `You are next` |
+      | `OnTheWay` وأكثر | `3 stops away` |
+      | `Delivered` | `Given to Sara` |
+  hints:
+    - { en: 'The form is `=> switch (s) { Packing() => …, … };`', ar: 'الصيغة هي `=> switch (s) { Packing() => …, … };`' }
+    - { en: 'A value inside a pattern: `OnTheWay(stops: 1) => …`. Put it above the general one.', ar: 'قيمة داخل النمط: `OnTheWay(stops: 1) => …`. ضعها فوق الحالة العامة.' }
+    - { en: 'To use a field: `OnTheWay(:final stops) => ''$stops stops away''`.', ar: 'لاستخدام حقل: `OnTheWay(:final stops) => ''$stops stops away''`.' }
+  checks:
+    - { en: 'Packing', ar: 'التجهيز' }
+    - { en: 'One stop left', ar: 'محطة واحدة باقية' }
+    - { en: 'Several stops left', ar: 'عدة محطات باقية' }
+    - { en: 'Delivered', ar: 'تم التسليم' }

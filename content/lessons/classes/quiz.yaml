@@ -1,0 +1,14 @@
+- q: { en: 'What does the `_` in `_balance` do?', ar: 'ماذا تفعل `_` في `_balance`؟' }
+  options:
+    - { en: 'Makes it a constant', ar: 'تجعله ثابتًا' }
+    - { en: 'Hides it from other files', ar: 'تخفيه عن الملفات الأخرى' }
+    - { en: 'Nothing, it is only a habit', ar: 'لا شيء، مجرد عادة' }
+  answer: 1
+  why: { en: 'In Dart privacy is per file (library), and the underscore is what switches it on.', ar: 'الخصوصية في Dart على مستوى الملف (library)، والشرطة السفلية هي التي تفعّلها.' }
+- q: { en: 'In `class HomePage extends StatelessWidget`, what does `@override` on `build` say?', ar: 'في `class HomePage extends StatelessWidget`، ماذا تقول `@override` فوق `build`؟' }
+  options:
+    - { en: 'This replaces the `build` of the parent class', ar: 'هذه تحل محل `build` في الصنف الأب' }
+    - { en: 'Build this first', ar: 'ابنِ هذا أولًا' }
+    - { en: 'This may be skipped', ar: 'يمكن تخطي هذا' }
+  answer: 0
+  why: { en: 'It also lets the compiler warn you when the name is misspelled and replaces nothing.', ar: 'كما تتيح للمترجم تحذيرك إن أخطأت في كتابة الاسم ولم تستبدل شيئًا.' }

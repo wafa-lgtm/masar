@@ -1,0 +1,21 @@
+- q: { en: 'How does Flutter put a button on the screen?', ar: 'كيف يضع Flutter زرًا على الشاشة؟' }
+  options:
+    - { en: 'It asks the operating system for its native button', ar: 'يطلب من نظام التشغيل زره الأصلي' }
+    - { en: 'It draws the button itself on an empty surface', ar: 'يرسم الزر بنفسه على مساحة فارغة' }
+    - { en: 'It shows an HTML page inside the app', ar: 'يعرض صفحة HTML داخل التطبيق' }
+  answer: 1
+  why: { en: 'Flutter only takes a surface from the system. Its engine draws every pixel, which is why the app looks the same everywhere.', ar: 'يأخذ Flutter من النظام مساحة فقط، ويرسم محركه كل بكسل، ولهذا يبدو التطبيق متطابقًا في كل مكان.' }
+- q: { en: 'What does `screen = build(state)` mean?', ar: 'ما معنى `screen = build(state)`؟' }
+  options:
+    - { en: 'You describe the screen for the current data, and describe it again when the data changes', ar: 'تصف الشاشة بحسب البيانات الحالية، وتصفها من جديد عندما تتغير البيانات' }
+    - { en: 'You must build the app again for each phone', ar: 'يجب أن تبني التطبيق من جديد لكل هاتف' }
+    - { en: 'The screen changes the data by itself', ar: 'تغيّر الشاشة البيانات من تلقاء نفسها' }
+  answer: 0
+  why: { en: 'That is the declarative style. You never write “find the label and set its text”.', ar: 'هذا هو الأسلوب التصريحي. لا تكتب أبدًا «ابحث عن النص وغيّر قيمته».' }
+- q: { en: 'For which project is Flutter a poor fit?', ar: 'لأي مشروع لا يناسب Flutter؟' }
+  options:
+    - { en: 'A habit tracker for Android and iPhone', ar: 'متتبّع عادات لـ Android وiPhone' }
+    - { en: 'A news site that must be found through search engines', ar: 'موقع أخبار يجب أن يظهر في محركات البحث' }
+    - { en: 'A desktop tool for Windows and Linux', ar: 'أداة سطح مكتب لـ Windows وLinux' }
+  answer: 1
+  why: { en: 'Search engines read HTML text. Flutter draws its text as pixels, so a normal website is the better tool.', ar: 'تقرأ محركات البحث نصوص HTML، بينما يرسم Flutter نصوصه كبكسلات، لذا فالموقع العادي أنسب.' }

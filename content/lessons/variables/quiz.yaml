@@ -1,0 +1,15 @@
+- q: { en: 'What does `7 ~/ 2` give?', ar: 'ماذا تعطي `7 ~/ 2`؟' }
+  options: ['`3.5`', '`3`', '`1`']
+  answer: 1
+  why: { en: '`~/` divides and drops the fraction. `/` always gives a `double`, and `%` gives the rest.', ar: '`~/` تقسم وتحذف الكسر. أما `/` فتعطي دائمًا `double`، و`%` تعطي الباقي.' }
+- q: { en: 'Which one can hold `DateTime.now()`?', ar: 'أيها يمكن أن يحمل `DateTime.now()`؟' }
+  options: ['`const t = DateTime.now();`', '`final t = DateTime.now();`', { en: 'Both', ar: 'كلاهما' }]
+  answer: 1
+  why: { en: 'A `const` must be known when compiling. The current time is only known when the program runs.', ar: 'يجب أن تُعرف قيمة `const` وقت الترجمة، أما الوقت الحالي فلا يُعرف إلا أثناء التشغيل.' }
+- q: { en: 'What happens? `var x = 5; x = 5.5;`', ar: 'ماذا يحدث؟ `var x = 5; x = 5.5;`' }
+  options:
+    - { en: '`x` becomes 5.5', ar: 'تصبح `x` تساوي 5.5' }
+    - { en: '`x` is rounded to 6', ar: 'تُقرَّب `x` إلى 6' }
+    - { en: 'The compiler refuses', ar: 'يرفض المترجم ذلك' }
+  answer: 2
+  why: { en: '`var x = 5` makes `x` an `int` for good. Write `double x = 5;` if it must hold fractions.', ar: '`var x = 5` تجعل `x` من النوع `int` نهائيًا. اكتب `double x = 5;` إن كانت ستحمل كسورًا.' }

@@ -1,0 +1,14 @@
+- q: { en: 'The log says `RangeError`. What is the right reaction?', ar: 'يقول السجل `RangeError`. ما التصرف الصحيح؟' }
+  options:
+    - { en: 'Wrap the line in `try`/`catch`', ar: 'أضع السطر داخل `try`/`catch`' }
+    - { en: 'Find out why the index is wrong and fix the code', ar: 'أعرف لماذا الموضع خاطئ وأصلح الكود' }
+    - { en: 'Ask the user to try again', ar: 'أطلب من المستخدم المحاولة مجددًا' }
+  answer: 1
+  why: { en: 'It is an `Error`: a bug in the program. Catching it only hides it.', ar: 'هو من نوع `Error` أي خطأ في البرنامج، والتقاطه يخفيه فقط.' }
+- q: { en: 'When does `finally` run?', ar: 'متى تُنفَّذ `finally`؟' }
+  options:
+    - { en: 'Only after an error', ar: 'بعد الخطأ فقط' }
+    - { en: 'Only when all went well', ar: 'عند النجاح فقط' }
+    - { en: 'In both cases', ar: 'في الحالتين' }
+  answer: 2
+  why: { en: 'That makes it the place for hiding a spinner or closing a file.', ar: 'ولهذا فهي المكان المناسب لإخفاء مؤشر التحميل أو إغلاق ملف.' }

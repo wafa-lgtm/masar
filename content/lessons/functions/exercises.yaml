@@ -1,0 +1,33 @@
+- id: repeat
+  title: { en: A function that takes a function, ar: دالة تأخذ دالة }
+  task:
+    en: |
+      Write `buildList`. It calls `make` once for each position from 0 to `count - 1`, and returns the results as a list.
+
+      `reversed` is a **named** parameter that is `false` unless the caller says otherwise. When it is `true`, the list comes back in reverse order.
+
+      ```dart
+      buildList(3, (i) => 'Row $i')                  // [Row 0, Row 1, Row 2]
+      buildList(3, (i) => 'Row $i', reversed: true)  // [Row 2, Row 1, Row 0]
+      ```
+
+      Flutter’s `ListView.builder` works exactly like this.
+    ar: |
+      اكتب `buildList`. تستدعي `make` مرة لكل موضع من 0 إلى `count - 1` وتعيد النتائج في قائمة.
+
+      ‏`reversed` معامل **مسمّى** قيمته `false` ما لم يقل المستدعي غير ذلك. وعندما تكون `true` تعود القائمة بترتيب معكوس.
+
+      ```dart
+      buildList(3, (i) => 'Row $i')                  // [Row 0, Row 1, Row 2]
+      buildList(3, (i) => 'Row $i', reversed: true)  // [Row 2, Row 1, Row 0]
+      ```
+
+      تعمل `ListView.builder` في Flutter بالطريقة نفسها تمامًا.
+  hints:
+    - { en: 'Named with a default: `{bool reversed = false}` after the positional ones.', ar: 'معامل مسمّى بقيمة افتراضية: `{bool reversed = false}` بعد المعاملات الموضعية.' }
+    - { en: '`[for (var i = 0; i < count; i++) make(i)]` builds the list in one line.', ar: 'تبني `[for (var i = 0; i < count; i++) make(i)]` القائمة في سطر واحد.' }
+    - { en: 'Every list has `.reversed`. It gives an `Iterable`, so add `.toList()`.', ar: 'لكل قائمة خاصية `.reversed`، وهي تعطي `Iterable` فأضف `.toList()`.' }
+  checks:
+    - { en: 'Builds three rows in order', ar: 'يبني ثلاثة صفوف بالترتيب' }
+    - { en: '`reversed: true` turns them around', ar: '`reversed: true` تعكسها' }
+    - { en: 'Calls `make` exactly once per row', ar: 'يستدعي `make` مرة واحدة لكل صف' }

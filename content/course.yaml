@@ -1,0 +1,36 @@
+# The order of the course. Each lesson id is a folder in content/lessons/.
+- id: start
+  color: red
+  title: { en: Departure, ar: الانطلاق }
+  about: { en: 'What Flutter is, a first app in the page, then your own computer.', ar: 'ما هو Flutter، وأول تطبيق داخل الصفحة، ثم حاسوبك أنت.' }
+  lessons: [what-is-flutter, first-app, install, first-project, daily-workflow]
+- id: dart
+  color: blue
+  title: { en: Dart, ar: لغة Dart }
+  about: { en: 'The language, for someone who has seen some code before.', ar: 'اللغة، لمن رأى بعض الكود من قبل.' }
+  lessons: [variables, null-safety, control-flow, collections, functions, classes, class-tools, patterns, async, exceptions]
+- id: ui
+  color: green
+  title: { en: Screens, ar: الشاشات }
+  about: { en: 'Widgets, state, layout, forms, moving between screens.', ar: 'الـ widgets والحالة والتخطيط والنماذج والتنقل بين الشاشات.' }
+  lessons: [widgets, state, layout, material, lists, forms, navigation, adaptive, animation]
+- id: data
+  color: purple
+  title: { en: Data, ar: البيانات }
+  about: { en: 'Packages, shared state, the network, storage, and how to organise it.', ar: 'الحزم والحالة المشتركة والشبكة والتخزين وطريقة تنظيم ذلك كله.' }
+  lessons: [packages, state-management, http-json, storage, architecture]
+- id: debug
+  color: orange
+  title: { en: Debugging, ar: تصحيح الأخطاء }
+  about: { en: 'Read errors, find causes, test, and make it fast.', ar: 'اقرأ الأخطاء، واعثر على أسبابها، واختبر، واجعل التطبيق سريعًا.' }
+  lessons: [reading-errors, debugger-devtools, layout-errors, testing, performance]
+- id: ship
+  color: teal
+  title: { en: Compile and ship, ar: الترجمة والنشر }
+  about: { en: 'From source code to the web, the stores and the desktop.', ar: 'من الكود المصدري إلى الويب والمتاجر وسطح المكتب.' }
+  lessons: [how-it-compiles, web-release, android-release, apple-release, desktop-release, automation]
+- id: capstone
+  color: pink
+  title: { en: Your whole app, ar: تطبيقك الكامل }
+  about: { en: 'Build one app from an empty file to a finished product.', ar: 'ابنِ تطبيقًا واحدًا من ملف فارغ حتى منتج مكتمل.' }
+  lessons: [cap-plan, cap-model, cap-ui, cap-save, cap-polish]

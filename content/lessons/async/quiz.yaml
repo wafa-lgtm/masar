@@ -1,0 +1,15 @@
+- q: { en: 'A label shows `Instance of ''Future<String>''`. What is missing?', ar: 'يعرض نص على الشاشة `Instance of ''Future<String>''`. ما الناقص؟' }
+  options: ['`await`', '`toString()`', '`async*`']
+  answer: 0
+  why: { en: 'The code printed the promise instead of waiting for its value.', ar: 'طبع الكود الوعد بدل انتظار قيمته.' }
+- q: { en: 'What stands still while `await fetch()` waits?', ar: 'ما الذي يتوقف أثناء انتظار `await fetch()`؟' }
+  options:
+    - { en: 'The whole app', ar: 'التطبيق كله' }
+    - { en: 'Only the function that contains the `await`', ar: 'الدالة التي تحتوي `await` فقط' }
+    - { en: 'Nothing, the next line runs at once', ar: 'لا شيء، يُنفَّذ السطر التالي فورًا' }
+  answer: 1
+  why: { en: 'The rest of the function is put aside. Taps, animations and other functions go on.', ar: 'تُوضع بقية الدالة جانبًا، وتستمر اللمسات والحركات والدوال الأخرى.' }
+- q: { en: 'Which one suits the live position of a taxi?', ar: 'أيهما يناسب الموقع المباشر لسيارة أجرة؟' }
+  options: ['`Future<Position>`', '`Stream<Position>`']
+  answer: 1
+  why: { en: 'The position keeps changing. A future delivers one value only.', ar: 'يتغير الموقع باستمرار، بينما يسلّم الـ Future قيمة واحدة فقط.' }

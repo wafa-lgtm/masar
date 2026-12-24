@@ -1,0 +1,11 @@
+- q: { en: 'What does this print? `int? n; print(n ?? 7);`', ar: 'ماذا يطبع هذا؟ `int? n; print(n ?? 7);`' }
+  options: ['`null`', '`7`', '`0`']
+  answer: 1
+  why: { en: 'A nullable variable starts as null, and `??` gives the right side when the left is null.', ar: 'المتغير القابل للفراغ يبدأ بـ null، و`??` تعطي الطرف الأيمن من العبارة عندما يكون الأول فارغًا.' }
+- q: { en: 'What does `user!.name` do when `user` is null?', ar: 'ماذا تفعل `user!.name` عندما تكون `user` فارغة؟' }
+  options:
+    - { en: 'Gives null', ar: 'تعطي null' }
+    - { en: 'Throws an error while the program runs', ar: 'ترمي خطأ أثناء التشغيل' }
+    - { en: 'Is refused by the compiler', ar: 'يرفضها المترجم' }
+  answer: 1
+  why: { en: '`!` turns the compiler’s check off, so the problem moves to run time. `user?.name` gives null.', ar: '`!` توقف فحص المترجم فتنتقل المشكلة إلى وقت التشغيل. أما `user?.name` فتعطي null.' }

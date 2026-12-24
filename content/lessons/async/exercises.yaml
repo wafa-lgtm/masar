@@ -1,0 +1,17 @@
+- id: together
+  title: { en: Load a screen faster, ar: حمّل الشاشة أسرع }
+  task:
+    en: |
+      `loadScreen` waits for the user, then for the news. That takes 600 ms. The two don’t need each other.
+
+      Change it so that both load **at the same time**, and it still returns `Hello Rim, 3 news`.
+    ar: |
+      تنتظر `loadScreen` المستخدم ثم الأخبار، ويستغرق ذلك 600 جزء من الثانية. ولا يحتاج أحدهما إلى الآخر.
+
+      غيّرها ليُحمَّل الاثنان **في الوقت نفسه**، مع إعادة النص نفسه `Hello Rim, 3 news`.
+  hints:
+    - { en: 'Work begins when you call the function, not when you `await` it.', ar: 'يبدأ العمل عندما تستدعي الدالة، لا عندما تكتب `await`.' }
+    - { en: '`final (user, news) = await (loadUser(), loadNews()).wait;`', ar: '`final (user, news) = await (loadUser(), loadNews()).wait;`' }
+  checks:
+    - { en: 'Returns the right text', ar: 'تعيد النص الصحيح' }
+    - { en: 'Takes less than 500 ms', ar: 'تستغرق أقل من 500 جزء من الثانية' }

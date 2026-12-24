@@ -1,0 +1,14 @@
+- q: { en: 'What does `mainAxisAlignment: .center` mean?', ar: 'ما معنى `mainAxisAlignment: .center`؟' }
+  options:
+    - { en: 'A typing mistake', ar: 'خطأ في الكتابة' }
+    - { en: 'Short for `MainAxisAlignment.center`', ar: 'اختصار لـ `MainAxisAlignment.center`' }
+    - { en: 'The centre of the previous widget', ar: 'مركز العنصر السابق' }
+  answer: 1
+  why: { en: 'The parameter’s type is known, so Dart fills in the enum’s name.', ar: 'نوع المعامل معروف، فيكمل Dart اسم الـ enum.' }
+- q: { en: 'Why make the app depend on an abstract `NoteStore` instead of a database class?', ar: 'لماذا تجعل التطبيق يعتمد على `NoteStore` المجرد بدل صنف قاعدة البيانات؟' }
+  options:
+    - { en: 'It runs faster', ar: 'لأنه أسرع' }
+    - { en: 'You can swap the database, or use a fake one in tests', ar: 'لتتمكن من تبديل قاعدة البيانات أو استخدام واحدة وهمية في الاختبارات' }
+    - { en: 'Dart requires it', ar: 'لأن Dart يشترط ذلك' }
+  answer: 1
+  why: { en: 'The rest of the code knows only the promise, not who keeps it.', ar: 'بقية الكود تعرف الوعد فقط، لا من ينفّذه.' }

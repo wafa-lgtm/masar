@@ -1,0 +1,27 @@
+- id: display-name
+  title: { en: What to call the user, ar: ماذا نسمّي المستخدم }
+  task:
+    en: |
+      Complete `displayName`. It returns, in this order of preference:
+
+      1. the nickname
+      2. the full name
+      3. the text `Guest`
+
+      A nickname that is an empty text (`''`) does not count.
+    ar: |
+      أكمل `displayName` لتعيد بحسب الأولوية:
+
+      1. اللقب
+      2. الاسم الكامل
+      3. النص `Guest`
+
+      اللقب الذي يكون نصًا فارغًا (`''`) لا يُحتسب.
+  hints:
+    - { en: '`??` can be chained: `a ?? b ?? c`.', ar: 'يمكن ربط `??` أكثر من مرة: `a ?? b ?? c`.' }
+    - { en: 'Deal with the empty nickname first: `if (nickname != null && nickname.isNotEmpty) return nickname;`', ar: 'عالج اللقب الفارغ أولًا: `if (nickname != null && nickname.isNotEmpty) return nickname;`' }
+  checks:
+    - { en: 'Uses the nickname when there is one', ar: 'يستخدم اللقب عند وجوده' }
+    - { en: 'Falls back to the full name', ar: 'ينتقل إلى الاسم الكامل' }
+    - { en: 'Ignores an empty nickname', ar: 'يتجاهل اللقب الفارغ' }
+    - { en: 'Says `Guest` when nothing is known', ar: 'يقول `Guest` عندما لا يُعرف شيء' }

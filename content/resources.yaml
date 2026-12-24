@@ -1,0 +1,111 @@
+checked: 2026-12-24
+certificates:
+  - name: { en: Build Apps with Flutter badge, ar: شارة Build Apps with Flutter }
+    by: Google for Developers
+    url: https://developers.google.com/learn/pathways/intro-to-flutter
+    tier: flutter
+    gives: { en: 'A badge on your Google Developer Profile.', ar: 'شارة على ملفك في Google Developer Profile.' }
+    how: { en: 'Follow the pathway and pass its short quiz: 3 of 4 answers right.', ar: 'أكمل المسار واجتز اختباره القصير: 3 إجابات صحيحة من 4.' }
+    catch: { en: 'It is a badge, not an exam certificate. It is still the closest thing to an official Google Flutter credential.', ar: 'هي شارة وليست شهادة امتحان، لكنها أقرب ما يوجد إلى اعتماد رسمي من Google في Flutter.' }
+  - name: { en: Coddy Flutter certificate, ar: شهادة Flutter من Coddy }
+    by: Coddy
+    url: https://coddy.tech/certification/flutter
+    url_ar: https://coddy.tech/certification/ar/flutter
+    tier: flutter
+    gives: { en: 'A certificate with a link that others can check, one for each section. There is an Arabic version.', ar: 'شهادة برابط يمكن لغيرك التحقق منه، واحدة لكل قسم. توجد نسخة عربية.' }
+    how: { en: 'Solve every exercise in a section, in the browser.', ar: 'حل كل تمارين القسم داخل المتصفح.' }
+    catch: { en: 'Free accounts have a daily limit, so it takes many days. It proves that you finished, and no institution accredits it.', ar: 'للحساب المجاني حد يومي، لذا يستغرق أيامًا كثيرة. وهي تثبت الإكمال ولا تعتمدها أي جهة.' }
+  - name: { en: Coddy Dart certificate, ar: شهادة Dart من Coddy }
+    by: Coddy
+    url: https://coddy.tech/certification/dart
+    tier: flutter
+    gives: { en: 'The same kind of certificate, for the language.', ar: 'النوع نفسه من الشهادات، للغة Dart.' }
+    how: { en: 'Good right after the Dart line of this course.', ar: 'مناسبة مباشرة بعد خط Dart في هذه الدورة.' }
+    catch: { en: 'Same daily limit.', ar: 'الحد اليومي نفسه.' }
+  - name: { en: Satr Flutter path, ar: مسار تطوير تطبيقات Flutter على سطر }
+    by: Tuwaiq Academy · أكاديمية طويق
+    url: https://satr.tuwaiq.edu.sa/all-paths
+    tier: flutter
+    gives: { en: 'A badge on your Satr profile after each course. All in Arabic.', ar: 'وسام على ملفك في سطر بعد كل دورة. كل المحتوى بالعربية.' }
+    how: { en: '11 beginner courses: Dart, Flutter, databases, Git. No deadline.', ar: '11 دورة للمبتدئين: Dart وFlutter وقواعد البيانات وGit. بلا موعد نهائي.' }
+    catch: { en: 'A profile badge, not a printed certificate.', ar: 'وسام على الملف الشخصي، وليس شهادة مستقلة.' }
+  - name: { en: M3aarf Flutter courses, ar: دورات Flutter على معارف }
+    by: معارف
+    url: https://www.m3aarf.com/certificate/7977/Flutter-video
+    tier: flutter
+    gives: { en: 'A certificate of completion, in Arabic.', ar: 'شهادة إتمام بالعربية.' }
+    how: { en: 'Watch every lesson of the course.', ar: 'شاهد كل دروس الدورة.' }
+    catch: { en: 'The site says itself that the certificate is not officially accredited. Check that the course uses a recent Flutter.', ar: 'يذكر الموقع نفسه أن الشهادة غير معتمدة رسميًا. تأكد من أن الدورة تستخدم إصدارًا حديثًا من Flutter.' }
+  - name: { en: CS50x, ar: CS50x }
+    by: Harvard University
+    url: https://cs50.harvard.edu/x/certificate/
+    tier: general
+    gives: { en: 'The free CS50 Certificate, the best known one on this page.', ar: 'شهادة CS50 المجانية، وهي الأشهر في هذه الصفحة.' }
+    how: { en: 'Score 70% or more on every problem set and on the final project. A Flutter app can be your final project.', ar: 'احصل على 70% أو أكثر في كل مجموعة مسائل وفي المشروع النهائي. ويمكن أن يكون مشروعك تطبيق Flutter.' }
+    catch: { en: 'About 11 weeks of real work. The “verified” one on edX costs money, and neither gives university credit.', ar: 'نحو 11 أسبوعًا من العمل الجاد. النسخة «الموثقة» على edX مدفوعة، ولا تمنح أي منهما ساعات جامعية.' }
+  - name: { en: freeCodeCamp certifications, ar: شهادات freeCodeCamp }
+    by: freeCodeCamp
+    url: https://www.freecodecamp.org/learn
+    tier: general
+    gives: { en: 'Free verified certificates for responsive web design, JavaScript, Python and more.', ar: 'شهادات مجانية موثقة في تصميم الويب المتجاوب وJavaScript وPython وغيرها.' }
+    how: { en: 'Five projects and a final exam for each one.', ar: 'خمسة مشاريع وامتحان نهائي لكل شهادة.' }
+    catch: { en: 'None of them is about Flutter. The long Flutter video on their channel gives no certificate that we could find.', ar: 'لا توجد بينها شهادة في Flutter. ولم نجد شهادة لفيديو Flutter الطويل على قناتهم.' }
+  - name: { en: HackerRank skills tests, ar: اختبارات المهارات في HackerRank }
+    by: HackerRank
+    url: https://www.hackerrank.com/skills-verification
+    tier: general
+    gives: { en: 'A free certificate for problem solving, SQL, Python and more, that some recruiters know.', ar: 'شهادة مجانية في حل المشكلات وSQL وPython وغيرها، يعرفها بعض مسؤولي التوظيف.' }
+    how: { en: 'One timed test.', ar: 'اختبار واحد محدد الوقت.' }
+    catch: { en: 'There is no Dart or Flutter test that we could find.', ar: 'لم نجد بينها اختبارًا في Dart أو Flutter.' }
+  - name: { en: AWS microcredentials, ar: شهادات AWS المصغّرة }
+    by: Amazon Web Services
+    url: https://skillbuilder.aws
+    tier: general
+    gives: { en: 'A badge for hands-on cloud labs, such as serverless back ends.', ar: 'شارة لمختبرات سحابية عملية، مثل الواجهات الخلفية بلا خوادم.' }
+    how: { en: 'Finish the lab tasks in a real AWS console.', ar: 'أكمل مهام المختبر في لوحة AWS حقيقية.' }
+    catch: { en: 'For people who already know some AWS. The big AWS exams are paid.', ar: 'لمن لديه معرفة سابقة بـ AWS. أما امتحانات AWS الكبرى فمدفوعة.' }
+  - name: { en: GitHub Foundations, ar: GitHub Foundations }
+    by: GitHub Education
+    url: https://education.github.com/experiences/foundations_certificate
+    tier: student
+    gives: { en: 'A real proctored exam on Git and GitHub, free with a voucher.', ar: 'امتحان حقيقي مراقَب في Git وGitHub، مجاني بقسيمة.' }
+    how: { en: 'Get verified as a student, then ask for the voucher.', ar: 'وثّق حسابك كطالب، ثم اطلب القسيمة.' }
+    catch: { en: 'Students only, and the vouchers run out.', ar: 'للطلاب فقط، والقسائم تنفد.' }
+  - name: { en: MongoDB Associate Developer, ar: MongoDB Associate Developer }
+    by: MongoDB
+    url: https://www.mongodb.com/students
+    tier: student
+    gives: { en: 'A free database certification exam.', ar: 'امتحان شهادة مجاني في قواعد البيانات.' }
+    how: { en: 'Join through the student programme and finish its learning path.', ar: 'انضم عبر برنامج الطلاب وأكمل مساره التعليمي.' }
+    catch: { en: 'Eligible students only.', ar: 'للطلاب المؤهلين فقط.' }
+traps:
+  - { en: '**Great Learning**: the Flutter course is free, the certificate has a fee that is not refunded.', ar: '**Great Learning**: دورة Flutter مجانية، لكن للشهادة رسوم لا تُسترد.' }
+  - { en: '**LearnTube**: free lessons, paid certificate.', ar: '**LearnTube**: دروس مجانية وشهادة مدفوعة.' }
+  - { en: '**“Official Google Flutter certification” exams** on other sites. Google does not offer one that we could find.', ar: '**امتحانات «شهادة Flutter الرسمية من Google»** على مواقع أخرى. لم نجد أن Google تقدم امتحانًا كهذا.' }
+learn:
+  - title: { en: Official, ar: المصادر الرسمية }
+    items:
+      - { name: Flutter learning pathway, url: 'https://docs.flutter.dev/learn/pathway', what: { en: 'The official route: Dart, a first app, layout, state.', ar: 'المسار الرسمي: Dart ثم أول تطبيق ثم التخطيط والحالة.' } }
+      - { name: Flutter cookbook, url: 'https://docs.flutter.dev/reference/learning-resources', what: { en: 'Short recipes for one task at a time, with sample apps and codelabs.', ar: 'وصفات قصيرة لكل مهمة، مع تطبيقات نموذجية وتدريبات.' } }
+      - { name: Widget catalog, url: 'https://docs.flutter.dev/ui/widgets', what: { en: 'Every widget by purpose. Keep it open while you build.', ar: 'كل الـ widgets مرتبة حسب الغرض. أبقه مفتوحًا أثناء العمل.' } }
+      - { name: Understanding constraints, url: 'https://docs.flutter.dev/ui/layout/constraints', what: { en: 'The one page that explains most layout problems.', ar: 'الصفحة التي تفسر معظم مشكلات التخطيط.' } }
+      - { name: Dart language tour, url: 'https://dart.dev/language', what: { en: 'The whole language, one topic per page.', ar: 'اللغة كاملة، موضوع في كل صفحة.' } }
+      - { name: App architecture guide, url: 'https://docs.flutter.dev/app-architecture', what: { en: 'How to organise an app that keeps growing.', ar: 'كيف تنظّم تطبيقًا يستمر في النمو.' } }
+  - title: { en: Watch, ar: للمشاهدة }
+    items:
+      - { name: Flutter on YouTube, url: 'https://www.youtube.com/@flutterdev', what: { en: 'Widget of the Week: one widget in about a minute.', ar: 'سلسلة Widget of the Week: عنصر واحد في نحو دقيقة.' } }
+      - { name: Harvard CS50, url: 'https://cs50.harvard.edu/x/', what: { en: 'If the computer-science parts feel thin, fill them here.', ar: 'إن شعرت بنقص في أساسيات علوم الحاسوب فأكملها هنا.' } }
+      - { name: سطر, url: 'https://satr.tuwaiq.edu.sa/all-paths', what: { en: 'Video courses in Arabic, free.', ar: 'دورات مرئية مجانية بالعربية.' } }
+  - title: { en: Tools, ar: أدوات }
+    items:
+      - { name: DartPad, url: 'https://dartpad.dev', what: { en: 'The official online editor. Handy for sharing a small example.', ar: 'المحرر الرسمي على الويب. مفيد لمشاركة مثال صغير.' } }
+      - { name: pub.dev, url: 'https://pub.dev', what: { en: 'All Dart and Flutter packages, with scores.', ar: 'كل حزم Dart وFlutter مع تقييماتها.' } }
+      - { name: Flutter DevTools, url: 'https://docs.flutter.dev/tools/devtools', what: { en: 'Guides for the inspector, debugger and profiler.', ar: 'أدلة فاحص الواجهة والمنقّح ومحلل الأداء.' } }
+  - title: { en: Ask people, ar: اسأل الناس }
+    items:
+      - { name: Stack Overflow, url: 'https://stackoverflow.com/questions/tagged/flutter', what: { en: 'Search the exact error message first. Check the date of the answer.', ar: 'ابحث أولًا عن نص رسالة الخطأ. وانتبه لتاريخ الإجابة.' } }
+      - { name: r/FlutterDev, url: 'https://www.reddit.com/r/FlutterDev/', what: { en: 'News, opinions and feedback on your app.', ar: 'أخبار وآراء وملاحظات على تطبيقك.' } }
+      - { name: Flutter issues, url: 'https://github.com/flutter/flutter/issues', what: { en: 'When you think the bug is in Flutter itself.', ar: 'عندما تظن أن الخطأ في Flutter نفسه.' } }
+  - title: { en: Lists that stay current, ar: قوائم محدّثة }
+    items:
+      - { name: Free certifications list, url: 'https://github.com/munchy-bytes/FreeDevCertifications', what: { en: 'A community list of free developer certificates.', ar: 'قائمة مجتمعية بالشهادات المجانية للمطورين.' } }

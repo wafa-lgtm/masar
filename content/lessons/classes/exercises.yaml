@@ -1,0 +1,26 @@
+- id: timer
+  title: { en: A study timer, ar: مؤقّت للدراسة }
+  task:
+    en: |
+      Write a class `StudyTimer`:
+
+      - `StudyTimer(minutes: 25)` makes one. `minutes` is named and required.
+      - `left` starts at `minutes`.
+      - `tick()` takes one minute away, but `left` never goes below 0.
+      - the getter `isDone` is `true` when nothing is left.
+    ar: |
+      اكتب صنفًا اسمه `StudyTimer`:
+
+      - ينشئه `StudyTimer(minutes: 25)`، و`minutes` معامل مسمّى وإلزامي.
+      - تبدأ `left` من قيمة `minutes`.
+      - تنقص `tick()` دقيقة واحدة، لكن `left` لا تنزل تحت الصفر أبدًا.
+      - قيمة `isDone` (getter) هي `true` عندما لا يبقى شيء.
+  hints:
+    - { en: 'To start one field from another, use the list after the colon: `StudyTimer({required this.minutes}) : left = minutes;`', ar: 'لتبدأ حقلًا من قيمة أخرى استخدم القائمة بعد النقطتين: `StudyTimer({required this.minutes}) : left = minutes;`' }
+    - { en: '`if (left > 0) left--;`', ar: '`if (left > 0) left--;`' }
+    - { en: '`bool get isDone => left == 0;`', ar: '`bool get isDone => left == 0;`' }
+  checks:
+    - { en: 'Starts with all its minutes', ar: 'يبدأ بكل دقائقه' }
+    - { en: '`tick()` takes one away', ar: '`tick()` تنقص واحدة' }
+    - { en: 'Stops at 0 and is done', ar: 'يتوقف عند 0 وينتهي' }
+    - { en: 'Two timers don’t disturb each other', ar: 'لا يؤثر مؤقّت في آخر' }

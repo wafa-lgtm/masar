@@ -1,0 +1,27 @@
+- id: receipt
+  title: { en: A receipt, ar: فاتورة }
+  task:
+    en: |
+      A shop sells `count` items for `price` each. Fill in the function so that it returns this text:
+
+      ```text
+      3 x 2.50 = 7.50
+      ```
+
+      Always show two digits after the point.
+    ar: |
+      يبيع متجر `count` من القطع بسعر `price` للقطعة. أكمل الدالة لتعيد هذا النص:
+
+      ```text
+      3 x 2.50 = 7.50
+      ```
+
+      اعرض دائمًا رقمين بعد الفاصلة.
+  hints:
+    - { en: 'Make a variable first: `final total = count * price;`', ar: 'أنشئ متغيرًا أولًا: `final total = count * price;`' }
+    - { en: '`price.toStringAsFixed(2)` turns 2.5 into the text `2.50`.', ar: 'تحوّل `price.toStringAsFixed(2)` العدد 2.5 إلى النص `2.50`.' }
+    - { en: 'A call inside text needs braces: `${price.toStringAsFixed(2)}`.', ar: 'الاستدعاء داخل النص يحتاج إلى أقواس: `${price.toStringAsFixed(2)}`.' }
+  checks:
+    - { en: '`receipt(3, 2.5)` gives `3 x 2.50 = 7.50`', ar: '`receipt(3, 2.5)` تعطي `3 x 2.50 = 7.50`' }
+    - { en: '`receipt(1, 10)` gives `1 x 10.00 = 10.00`', ar: '`receipt(1, 10)` تعطي `1 x 10.00 = 10.00`' }
+    - { en: 'Works for zero items', ar: 'تعمل مع صفر من القطع' }

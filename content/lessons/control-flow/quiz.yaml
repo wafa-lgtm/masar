@@ -1,0 +1,11 @@
+- q: { en: 'How many lines does `for (var i = 0; i < 4; i++) print(i);` print?', ar: 'كم سطرًا يطبع `for (var i = 0; i < 4; i++) print(i);`؟' }
+  options: ['3', '4', '5']
+  answer: 1
+  why: { en: 'It prints 0, 1, 2 and 3. It stops when `i` is 4.', ar: 'يطبع 0 و1 و2 و3، ويتوقف عندما تصبح `i` تساوي 4.' }
+- q: { en: 'An app freezes as soon as you press a button. What do you suspect first?', ar: 'يتجمد التطبيق فور الضغط على زر. ما أول ما تشك فيه؟' }
+  options:
+    - { en: 'A loop whose condition never becomes false', ar: 'حلقة لا يصبح شرطها خاطئًا أبدًا' }
+    - { en: 'A missing semicolon', ar: 'فاصلة منقوطة ناقصة' }
+    - { en: 'A slow network', ar: 'شبكة بطيئة' }
+  answer: 0
+  why: { en: 'A missing semicolon would not compile. A slow network does not freeze the screen, as you will see in the async lesson.', ar: 'الفاصلة الناقصة تمنع الترجمة أصلًا. والشبكة البطيئة لا تجمّد الشاشة كما سترى في درس العمل غير المتزامن.' }

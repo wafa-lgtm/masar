@@ -1,0 +1,18 @@
+- q: { en: 'Where does a Flutter program start?', ar: 'من أين يبدأ برنامج Flutter؟' }
+  options: ['`build()`', '`main()`', '`MaterialApp()`']
+  answer: 1
+  why: { en: 'Dart always starts at `main`. It calls `runApp`, and only then is `build` called.', ar: 'يبدأ Dart دائمًا من `main`، وهي تستدعي `runApp`، وبعدها فقط تُستدعى `build`.' }
+- q: { en: 'After one small edit you see nine errors. What do you do first?', ar: 'بعد تعديل صغير ظهرت تسعة أخطاء. ماذا تفعل أولًا؟' }
+  options:
+    - { en: 'Fix the first one and check again', ar: 'أصلح الأول وأتحقق من جديد' }
+    - { en: 'Fix the last one, because it is the newest', ar: 'أصلح الأخير لأنه الأحدث' }
+    - { en: 'Start a new project', ar: 'أبدأ مشروعًا جديدًا' }
+  answer: 0
+  why: { en: 'One missing bracket can cause all nine. The first message is closest to the cause.', ar: 'قد يسبب قوس واحد ناقص التسعة كلها. والرسالة الأولى هي الأقرب إلى السبب.' }
+- q: { en: 'What is a widget?', ar: 'ما هو الـ widget؟' }
+  options:
+    - { en: 'A picture file', ar: 'ملف صورة' }
+    - { en: 'A description of a piece of the screen', ar: 'وصف لجزء من الشاشة' }
+    - { en: 'A phone that runs your app', ar: 'هاتف يشغّل تطبيقك' }
+  answer: 1
+  why: { en: 'Text, spacing, alignment, buttons and the whole app are all widgets.', ar: 'النص والمسافات والمحاذاة والأزرار والتطبيق كله widgets.' }

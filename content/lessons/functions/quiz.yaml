@@ -1,0 +1,8 @@
+- q: { en: 'A button does its action as soon as the screen opens, and never again when pressed. Which line did this?', ar: 'ينفّذ زر مهمته فور فتح الشاشة ولا يفعل شيئًا عند الضغط. أي سطر سبّب ذلك؟' }
+  options: ['`onPressed: save`', '`onPressed: save()`', '`onPressed: () => save()`']
+  answer: 1
+  why: { en: 'The parentheses run `save` while building, and the button gets its result instead of the function.', ar: 'تنفّذ الأقواس `save` أثناء البناء، فيحصل الزر على نتيجتها بدل الدالة.' }
+- q: { en: 'Which call is right for `void f(int a, {required int b, int c = 0})`?', ar: 'أي استدعاء صحيح للدالة `void f(int a, {required int b, int c = 0})`؟' }
+  options: ['`f(1, 2)`', '`f(1, b: 2)`', '`f(a: 1, b: 2)`']
+  answer: 1
+  why: { en: '`a` is positional, `b` must be named, and `c` has a default.', ar: '`a` موضعي، و`b` يجب أن يُكتب باسمه، و`c` له قيمة افتراضية.' }

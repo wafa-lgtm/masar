@@ -1,0 +1,14 @@
+- q: { en: '`flutter doctor` shows a cross next to Xcode, and you use Windows. What do you do?', ar: 'يعرض `flutter doctor` علامة خطأ بجانب Xcode وأنت تستخدم Windows. ماذا تفعل؟' }
+  options:
+    - { en: 'Nothing. Xcode is only for building Apple apps, on a Mac', ar: 'لا شيء. Xcode لبناء تطبيقات Apple فقط وعلى Mac' }
+    - { en: 'Install Xcode on Windows', ar: 'أثبّت Xcode على Windows' }
+    - { en: 'Reinstall Flutter', ar: 'أعيد تثبيت Flutter' }
+  answer: 0
+  why: { en: 'Only the lines for your own targets matter.', ar: 'لا يهمك إلا الأسطر الخاصة بالمنصات التي تبني لها.' }
+- q: { en: 'You added Flutter to `PATH`, and the terminal still says “command not found”. What is the first thing to try?', ar: 'أضفت Flutter إلى `PATH` وما زالت الطرفية تقول command not found. ما أول ما تجربه؟' }
+  options:
+    - { en: 'Run the command with `sudo`', ar: 'أنفّذ الأمر مع `sudo`' }
+    - { en: 'Open a new terminal window', ar: 'أفتح نافذة طرفية جديدة' }
+    - { en: 'Move Flutter to `C:\Program Files`', ar: 'أنقل Flutter إلى `C:\Program Files`' }
+  answer: 1
+  why: { en: 'A terminal reads `PATH` when it opens. The old window still has the old value.', ar: 'تقرأ الطرفية قيمة `PATH` عند فتحها، فالنافذة القديمة تحمل القيمة القديمة.' }

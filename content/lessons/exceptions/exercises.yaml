@@ -1,0 +1,23 @@
+- id: withdraw
+  title: { en: A careful cash machine, ar: صراف حذر }
+  task:
+    en: |
+      Complete `withdraw(balance, text)`. `text` is what the user typed.
+
+      - A text that is not a whole number gives `Please enter a number`.
+      - An amount above the balance makes it throw `NotEnoughMoney` with the missing amount.
+      - Otherwise it gives the new balance as text, such as `Left: 70`.
+    ar: |
+      أكمل `withdraw(balance, text)`، حيث `text` هو ما كتبه المستخدم.
+
+      - النص الذي ليس عددًا صحيحًا يعطي `Please enter a number`.
+      - المبلغ الأكبر من الرصيد يجعلها ترمي `NotEnoughMoney` مع المبلغ الناقص.
+      - وفي غير ذلك تعطي الرصيد الجديد كنص مثل `Left: 70`.
+  hints:
+    - { en: '`int.tryParse(text)` gives null for bad input. That is simpler than `try`.', ar: 'تعطي `int.tryParse(text)` قيمة null مع الإدخال الخاطئ، وهذا أبسط من `try`.' }
+    - { en: '`if (amount == null) return …;` After this line `amount` is an `int`.', ar: '`if (amount == null) return …;` بعد هذا السطر تصبح `amount` من النوع `int`.' }
+    - { en: '`throw NotEnoughMoney(amount - balance);`', ar: '`throw NotEnoughMoney(amount - balance);`' }
+  checks:
+    - { en: 'A normal withdrawal works', ar: 'السحب العادي يعمل' }
+    - { en: 'Letters give a friendly message', ar: 'الحروف تعطي رسالة لطيفة' }
+    - { en: 'Too much throws `NotEnoughMoney` with the missing amount', ar: 'المبلغ الكبير يرمي `NotEnoughMoney` مع المبلغ الناقص' }

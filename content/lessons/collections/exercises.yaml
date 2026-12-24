@@ -1,0 +1,22 @@
+- id: cart
+  title: { en: A shopping cart, ar: سلة مشتريات }
+  task:
+    en: |
+      `cart` maps a product name to its price. Write two functions:
+
+      - `total(cart)` gives the sum of all prices.
+      - `cheapNames(cart, limit)` gives the **names** that cost less than `limit`, in alphabetical order.
+    ar: |
+      تربط `cart` اسم كل منتج بسعره. اكتب دالتين:
+
+      - ‏`total(cart)` تعطي مجموع الأسعار.
+      - ‏`cheapNames(cart, limit)` تعطي **أسماء** المنتجات التي سعرها أقل من `limit`، مرتبة أبجديًا.
+  hints:
+    - { en: '`cart.values` holds the prices. `fold` adds them up.', ar: 'تحتوي `cart.values` على الأسعار، و`fold` تجمعها.' }
+    - { en: 'Start from the names: `cart.keys.where((name) => cart[name]! < limit)`. Here `!` is safe, because the key comes from the same map.', ar: 'ابدأ من الأسماء: `cart.keys.where((name) => cart[name]! < limit)`. استخدام `!` هنا آمن لأن المفتاح من الخريطة نفسها.' }
+    - { en: '`sort()` returns nothing. Use two dots to get the list back: `.toList()..sort()`.', ar: 'لا تعيد `sort()` شيئًا. استخدم نقطتين لتحصل على القائمة: `.toList()..sort()`.' }
+  checks:
+    - { en: 'The total is right', ar: 'المجموع صحيح' }
+    - { en: 'An empty cart costs 0', ar: 'السلة الفارغة تكلف 0' }
+    - { en: 'Finds the cheap names in alphabetical order', ar: 'يجد الأسماء الرخيصة مرتبة أبجديًا' }
+    - { en: 'A price equal to the limit does not count', ar: 'السعر المساوي للحد لا يُحتسب' }

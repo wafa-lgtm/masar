@@ -1,0 +1,17 @@
+- id: levels
+  title: { en: Task priority, ar: أولوية المهمة }
+  task:
+    en: |
+      1. Give the enum `Priority` three values, `low`, `normal` and `high`, each with a number `weight`: 1, 2 and 3.
+      2. Add an extension on `List<Priority>` with a getter `highest` that returns the priority with the largest weight. For an empty list it returns `Priority.low`.
+    ar: |
+      1. أعط الـ enum المسمى `Priority` ثلاث قيم هي `low` و`normal` و`high`، ولكل منها رقم `weight`: ‏1 و2 و3.
+      2. أضف extension على `List<Priority>` فيه getter اسمه `highest` يعيد الأولوية ذات الوزن الأكبر. وإن كانت القائمة فارغة أعد `Priority.low`.
+  hints:
+    - { en: 'Like `Coffee` above: `low(1), normal(2), high(3);` and `const Priority(this.weight);`', ar: 'مثل `Coffee` أعلاه: `low(1), normal(2), high(3);` ثم `const Priority(this.weight);`' }
+    - { en: 'Inside the extension, `this` is the list, so you can write `for (final p in this)`.', ar: 'داخل الـ extension تشير `this` إلى القائمة، فيمكنك كتابة `for (final p in this)`.' }
+    - { en: '`fold(Priority.low, (best, p) => p.weight > best.weight ? p : best)` does it in one line.', ar: '‏`fold(Priority.low, (best, p) => p.weight > best.weight ? p : best)` تنجز المهمة في سطر.' }
+  checks:
+    - { en: 'Three values with weights 1, 2, 3', ar: 'ثلاث قيم بأوزان 1 و2 و3' }
+    - { en: '`highest` finds the most important', ar: '`highest` تجد الأهم' }
+    - { en: 'An empty list gives `low`', ar: 'القائمة الفارغة تعطي `low`' }

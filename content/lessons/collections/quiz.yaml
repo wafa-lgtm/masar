@@ -1,0 +1,12 @@
+- q: { en: 'What is the type of `ages[''Sami'']` when `ages` is a `Map<String, int>`?', ar: 'ما نوع `ages[''Sami'']` إذا كانت `ages` من النوع `Map<String, int>`؟' }
+  options: ['`int`', '`int?`', '`String`']
+  answer: 1
+  why: { en: 'The key may be missing, so the answer may be null.', ar: 'قد لا يكون المفتاح موجودًا، لذا قد يكون الجواب null.' }
+- q: { en: '`final a = [1, 2]; final b = a; b.add(3);` What is `a.length`?', ar: '`final a = [1, 2]; final b = a; b.add(3);` ما قيمة `a.length`؟' }
+  options: ['2', '3', { en: 'An error, `a` is final', ar: 'خطأ، لأن `a` من نوع final' }]
+  answer: 1
+  why: { en: 'Both names point to one list. `final` stops you from pointing `a` at another list, not from changing its content.', ar: 'الاسمان يشيران إلى قائمة واحدة. تمنعك `final` من توجيه `a` إلى قائمة أخرى، لا من تغيير محتواها.' }
+- q: { en: 'How do you show “Admin” in a list only for administrators?', ar: 'كيف تعرض «Admin» في القائمة للمديرين فقط؟' }
+  options: ["`[ 'Home', if (isAdmin) 'Admin' ]`", "`[ 'Home', isAdmin && 'Admin' ]`", "`[ 'Home', isAdmin ? 'Admin' ]`"]
+  answer: 0
+  why: { en: 'A collection `if` adds the item, or adds nothing at all.', ar: 'تضيف `if` داخل القائمة العنصر أو لا تضيف شيئًا على الإطلاق.' }

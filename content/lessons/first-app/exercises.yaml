@@ -1,0 +1,23 @@
+- id: greeting
+  title: { en: A card about you, ar: بطاقة عنك }
+  task:
+    en: |
+      Change the app so that it shows three things, one under the other:
+
+      1. the text `I am learning Flutter`
+      2. an icon: `Icons.rocket_launch`
+      3. the text `Day 1`
+    ar: |
+      غيّر التطبيق ليعرض ثلاثة أشياء، واحدًا تحت الآخر:
+
+      1. النص `I am learning Flutter`
+      2. الأيقونة `Icons.rocket_launch`
+      3. النص `Day 1`
+  hints:
+    - { en: 'A `Column` takes a list in `children`. Put a comma after each item.', ar: 'يأخذ `Column` قائمة في `children`. ضع فاصلة بعد كل عنصر.' }
+    - { en: 'An icon on the screen is `Icon(Icons.rocket_launch)`. `Icons.rocket_launch` alone is only the name of a picture.', ar: 'الأيقونة على الشاشة هي `Icon(Icons.rocket_launch)`. أما `Icons.rocket_launch` وحدها فهي مجرد اسم الصورة.' }
+  checks:
+    - { en: 'Shows `I am learning Flutter`', ar: 'يعرض `I am learning Flutter`' }
+    - { en: 'Shows the rocket icon', ar: 'يعرض أيقونة الصاروخ' }
+    - { en: 'Shows `Day 1`', ar: 'يعرض `Day 1`' }
+    - { en: 'They appear from top to bottom, in that order', ar: 'تظهر من الأعلى إلى الأسفل بهذا الترتيب' }

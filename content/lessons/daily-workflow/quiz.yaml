@@ -1,0 +1,14 @@
+- q: { en: 'You change `int count = 0;` to `int count = 5;` in a State class and hot reload. What do you see?', ar: 'غيّرت `int count = 0;` إلى `int count = 5;` داخل State ثم أعدت التحميل السريع. ماذا ترى؟' }
+  options:
+    - { en: 'The number becomes 5', ar: 'يصبح الرقم 5' }
+    - { en: 'The number stays as it was', ar: 'يبقى الرقم كما كان' }
+    - { en: 'A compile error', ar: 'خطأ في الترجمة' }
+  answer: 1
+  why: { en: 'The variable already exists, and hot reload keeps state. A restart creates it again with 5.', ar: 'المتغير موجود أصلًا، وإعادة التحميل السريعة تحافظ على الحالة. أما إعادة التشغيل فتنشئه من جديد بالقيمة 5.' }
+- q: { en: 'You added a camera package and hot restarted. The app says that the plugin is missing. Why?', ar: 'أضفت حزمة كاميرا وأعدت التشغيل السريع، فقال التطبيق إن الإضافة غير موجودة. لماذا؟' }
+  options:
+    - { en: 'Native code needs a full stop and a new build', ar: 'الكود الخاص بالنظام يحتاج إلى إيقاف كامل وبناء جديد' }
+    - { en: 'The package is broken', ar: 'الحزمة معطوبة' }
+    - { en: 'You must run `flutter clean` every day', ar: 'يجب تنفيذ `flutter clean` كل يوم' }
+  answer: 0
+  why: { en: 'Reload and restart only replace Dart code. The Android or Apple part is built by `flutter run`.', ar: 'إعادة التحميل والتشغيل تستبدلان كود Dart فقط. أما جزء Android أو Apple فيبنيه `flutter run`.' }

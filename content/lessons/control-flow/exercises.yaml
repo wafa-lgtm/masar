@@ -1,0 +1,25 @@
+- id: fizz
+  title: { en: Bus stops, ar: محطات الحافلة }
+  task:
+    en: |
+      Return a list with one text for each stop from 1 to `last`:
+
+      - every 3rd stop: `Cafe`
+      - every 5th stop: `Park`
+      - both 3rd and 5th (15, 30 …): `Station`
+      - all others: the number as text, such as `'4'`
+    ar: |
+      أعد قائمة فيها نص لكل محطة من 1 إلى `last`:
+
+      - كل محطة ثالثة: `Cafe`
+      - كل محطة خامسة: `Park`
+      - ما يجمع الاثنين (15 و30 …): `Station`
+      - البقية: الرقم كنص مثل `'4'`
+  hints:
+    - { en: '`i % 3 == 0` is true for 3, 6, 9 …', ar: '`i % 3 == 0` صحيحة عند 3 و6 و9 …' }
+    - { en: 'The order of the tests matters. Test for 15 first, or it will be caught by the test for 3.', ar: 'ترتيب الفحوص مهم. افحص 15 أولًا وإلا التقطها فحص 3.' }
+    - { en: 'Start with `final result = <String>[];`, then `result.add(…)` in the loop.', ar: 'ابدأ بـ `final result = <String>[];` ثم `result.add(…)` داخل الحلقة.' }
+  checks:
+    - { en: 'Stops 1 to 5 are right', ar: 'المحطات من 1 إلى 5 صحيحة' }
+    - { en: 'Stop 15 is `Station`', ar: 'المحطة 15 هي `Station`' }
+    - { en: 'The list has exactly `last` items', ar: 'في القائمة `last` من العناصر تمامًا' }

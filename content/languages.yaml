@@ -1,0 +1,76 @@
+# yes: supported by the project itself. part: beta or through a separate project. no: not offered.
+matrix:
+  - { name: Flutter, lang: Dart, url: 'https://docs.flutter.dev/reference/supported-platforms', web: yes, android: yes, ios: yes, windows: yes, macos: yes, linux: yes }
+  - { name: Compose Multiplatform, lang: Kotlin, url: 'https://kotlinlang.org/docs/multiplatform/supported-platforms.html', web: part, android: yes, ios: yes, windows: yes, macos: yes, linux: yes }
+  - { name: React Native, lang: TypeScript, url: 'https://reactnative.dev', web: part, android: yes, ios: yes, windows: part, macos: part, linux: no }
+  - { name: Tauri, lang: Rust + TypeScript, url: 'https://v2.tauri.app', web: no, android: yes, ios: yes, windows: yes, macos: yes, linux: yes }
+  - { name: Electron, lang: TypeScript, url: 'https://www.electronjs.org', web: no, android: no, ios: no, windows: yes, macos: yes, linux: yes }
+  - { name: .NET MAUI, lang: 'C#', url: 'https://learn.microsoft.com/dotnet/maui/supported-platforms', web: no, android: yes, ios: yes, windows: yes, macos: yes, linux: no }
+  - { name: Web app (PWA), lang: TypeScript, url: 'https://developer.mozilla.org/docs/Web/Progressive_web_apps', web: yes, android: yes, ios: yes, windows: yes, macos: yes, linux: yes }
+systems:
+  - id: web
+    name: { en: The web (any system with a browser), ar: الويب (أي نظام فيه متصفح) }
+    need: { en: 'Any computer.', ar: 'أي حاسوب.' }
+    first: { en: '**TypeScript** with **React**. It is the most common pair for web apps.', ar: 'لغة **TypeScript** مع **React**، وهما الثنائي الأكثر شيوعًا لتطبيقات الويب.' }
+    flutter: { en: 'Good for apps behind a login, tools and games. Weak for articles and shops, because Flutter paints pixels on a canvas and search engines read HTML.', ar: 'مناسب للتطبيقات التي تتطلب دخولًا والأدوات والألعاب. وضعيف للمقالات والمتاجر، لأن Flutter يرسم بكسلات على canvas بينما تقرأ محركات البحث HTML.' }
+    options:
+      - { name: 'HTML, CSS, JavaScript', lang: '', url: 'https://developer.mozilla.org/docs/Learn_web_development', what: { en: 'The base of everything on the web. Learn it even if you use a framework.', ar: 'أساس كل شيء على الويب. تعلّمها حتى لو استخدمت إطار عمل.' } }
+      - { name: React + Next.js, lang: TypeScript, url: 'https://react.dev', what: { en: 'Components, like widgets. Next.js adds pages, a server and good search results.', ar: 'مكوّنات تشبه الـ widgets. ويضيف Next.js الصفحات والخادم وظهورًا جيدًا في البحث.' } }
+      - { name: Vue + Nuxt, lang: TypeScript, url: 'https://vuejs.org', what: { en: 'Gentler start, templates close to HTML.', ar: 'بداية ألطف، وقوالب قريبة من HTML.' } }
+      - { name: Svelte + SvelteKit, lang: TypeScript, url: 'https://svelte.dev', what: { en: 'Little code and small downloads.', ar: 'كود قليل وتنزيلات صغيرة.' } }
+      - { name: Angular, lang: TypeScript, url: 'https://angular.dev', what: { en: 'Everything included. Common in large companies.', ar: 'كل شيء مدمج. شائع في الشركات الكبيرة.' } }
+      - { name: Blazor, lang: 'C#', url: 'https://learn.microsoft.com/aspnet/core/blazor/', what: { en: 'Web pages for people who already write C#.', ar: 'صفحات ويب لمن يكتب C# أصلًا.' } }
+  - id: android
+    name: { en: Android, ar: Android }
+    need: { en: 'Windows, macOS, Linux or ChromeOS, with Android Studio.', ar: 'Windows أو macOS أو Linux أو ChromeOS مع Android Studio.' }
+    first: { en: '**Kotlin** with **Jetpack Compose**. This is what Google recommends for apps made only for Android.', ar: 'لغة **Kotlin** مع **Jetpack Compose**، وهو ما توصي به Google لتطبيقات Android فقط.' }
+    flutter: { en: 'One of its strongest targets. Compose will feel familiar: both describe the screen as a function of state.', ar: 'من أقوى منصاته. وسيبدو Compose مألوفًا لك: كلاهما يصف الشاشة بوصفها دالة للحالة.' }
+    options:
+      - { name: Jetpack Compose, lang: Kotlin, url: 'https://developer.android.com/compose', what: { en: 'The modern native toolkit. New phone features arrive here first.', ar: 'الأدوات الأصلية الحديثة. تصل إليها ميزات الهواتف الجديدة أولًا.' } }
+      - { name: Android Views, lang: Kotlin or Java, url: 'https://developer.android.com/develop/ui/views/layout/declaring-layout', what: { en: 'The older XML toolkit. You will meet it in existing apps.', ar: 'الأدوات القديمة المعتمدة على XML. ستصادفها في التطبيقات القائمة.' } }
+      - { name: Android NDK, lang: C++, url: 'https://developer.android.com/ndk', what: { en: 'For games, audio and other heavy work.', ar: 'للألعاب والصوت والأعمال الثقيلة.' } }
+  - id: ios
+    name: { en: iPhone and iPad, ar: iPhone وiPad }
+    need: { en: 'A Mac with Xcode, whatever framework you choose. A cloud build service can stand in for the Mac.', ar: 'جهاز Mac مع Xcode أيًا كان إطار العمل. ويمكن لخدمة بناء سحابية أن تحل محل الـ Mac.' }
+    first: { en: '**Swift** with **SwiftUI**.', ar: 'لغة **Swift** مع **SwiftUI**.' }
+    flutter: { en: 'Fully supported. Use the Cupertino widgets when you want the Apple look. Home screen widgets and watch apps still need some Swift.', ar: 'مدعوم بالكامل. استخدم عناصر Cupertino للحصول على مظهر Apple. وتبقى عناصر الشاشة الرئيسية وتطبيقات الساعة بحاجة إلى بعض Swift.' }
+    options:
+      - { name: SwiftUI, lang: Swift, url: 'https://developer.apple.com/swiftui/', what: { en: 'The modern native toolkit, shared by all Apple devices.', ar: 'الأدوات الأصلية الحديثة، مشتركة بين كل أجهزة Apple.' } }
+      - { name: UIKit, lang: Swift, url: 'https://developer.apple.com/documentation/uikit', what: { en: 'Older and very complete. Many large apps still use it.', ar: 'أقدم ومكتملة جدًا. ما زالت تطبيقات كبيرة كثيرة تستخدمها.' } }
+      - { name: Objective-C, lang: '', url: 'https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/', what: { en: 'The language before Swift. Learn it only to maintain old code.', ar: 'اللغة التي سبقت Swift. تعلّمها فقط لصيانة كود قديم.' } }
+  - id: windows
+    name: { en: Windows, ar: Windows }
+    need: { en: 'A Windows computer with Visual Studio.', ar: 'حاسوب Windows مع Visual Studio.' }
+    first: { en: '**C#** with **WinUI 3** and the Windows App SDK. Microsoft names it first for new desktop apps.', ar: 'لغة **C#** مع **WinUI 3** وWindows App SDK. تضعها Microsoft أولًا لتطبيقات سطح المكتب الجديدة.' }
+    flutter: { en: 'Supported. A good choice when the same app also runs on phones.', ar: 'مدعوم. خيار جيد عندما يعمل التطبيق نفسه على الهواتف أيضًا.' }
+    options:
+      - { name: WinUI 3, lang: 'C# or C++', url: 'https://learn.microsoft.com/windows/apps/winui/winui3/', what: { en: 'The current native look of Windows 11.', ar: 'المظهر الأصلي الحالي في Windows 11.' } }
+      - { name: WPF, lang: 'C#', url: 'https://learn.microsoft.com/dotnet/desktop/wpf/', what: { en: 'Older, stable, still improved. Common for business tools.', ar: 'أقدم ومستقر وما زال يتطور. شائع في أدوات الأعمال.' } }
+      - { name: Win32, lang: C++, url: 'https://learn.microsoft.com/windows/win32/', what: { en: 'The lowest level, for games and system tools.', ar: 'المستوى الأدنى، للألعاب وأدوات النظام.' } }
+  - id: macos
+    name: { en: macOS, ar: macOS }
+    need: { en: 'A Mac with Xcode.', ar: 'جهاز Mac مع Xcode.' }
+    first: { en: '**Swift** with **SwiftUI**. Much of the code can be shared with an iPhone app.', ar: 'لغة **Swift** مع **SwiftUI**. ويمكن مشاركة جزء كبير من الكود مع تطبيق iPhone.' }
+    flutter: { en: 'Supported. You will need to design the menu bar, shortcuts and window sizes yourself.', ar: 'مدعوم. وعليك تصميم شريط القوائم والاختصارات وأحجام النوافذ بنفسك.' }
+    options:
+      - { name: SwiftUI, lang: Swift, url: 'https://developer.apple.com/macos/', what: { en: 'Best fit with the system.', ar: 'الأنسب للنظام.' } }
+      - { name: AppKit, lang: Swift, url: 'https://developer.apple.com/documentation/appkit', what: { en: 'The older toolkit, for details SwiftUI does not reach.', ar: 'الأدوات الأقدم، للتفاصيل التي لا تصل إليها SwiftUI.' } }
+  - id: linux
+    name: { en: Linux, ar: Linux }
+    need: { en: 'A Linux computer with a C compiler and the toolkit’s packages.', ar: 'حاسوب Linux مع مترجم C وحزم الأدوات.' }
+    first: { en: '**Python** with **GTK** for GNOME, or **C++** with **Qt** for KDE.', ar: 'لغة **Python** مع **GTK** لبيئة GNOME، أو **C++** مع **Qt** لبيئة KDE.' }
+    flutter: { en: 'Supported on Debian and Ubuntu. The window uses GTK, but your widgets are drawn by Flutter.', ar: 'مدعوم على Debian وUbuntu. النافذة من GTK، لكن Flutter هو من يرسم عناصرك.' }
+    options:
+      - { name: GTK 4, lang: 'C, Python, Rust, Vala', url: 'https://www.gtk.org/docs/language-bindings/index', what: { en: 'The toolkit of GNOME. It has bindings for many languages.', ar: 'أدوات بيئة GNOME. لها روابط مع لغات كثيرة.' } }
+      - { name: Qt 6, lang: 'C++, Python', url: 'https://doc.qt.io/', what: { en: 'The toolkit of KDE. Also runs on Windows, macOS and embedded devices.', ar: 'أدوات بيئة KDE. تعمل أيضًا على Windows وmacOS والأجهزة المدمجة.' } }
+  - id: server
+    name: { en: Servers (mostly Linux), ar: الخوادم (غالبًا Linux) }
+    need: { en: 'Any computer. The program then runs on a rented machine or a cloud service.', ar: 'أي حاسوب. ثم يعمل البرنامج على جهاز مستأجر أو خدمة سحابية.' }
+    first: { en: 'Any language below. Pick one you know: the app only sees HTTP and JSON.', ar: 'أي لغة أدناه. اختر ما تعرفه: فالتطبيق لا يرى إلا HTTP وJSON.' }
+    flutter: { en: 'Flutter draws screens, so it has no role here. **Dart** itself can run a server, which lets the app and the server share classes.', ar: 'Flutter يرسم الشاشات فلا دور له هنا. أما لغة **Dart** نفسها فتستطيع تشغيل خادم، فيتشارك التطبيق والخادم الأصناف نفسها.' }
+    options:
+      - { name: Node.js, lang: TypeScript, url: 'https://nodejs.org', what: { en: 'The same language as the web page.', ar: 'لغة صفحة الويب نفسها.' } }
+      - { name: FastAPI or Django, lang: Python, url: 'https://fastapi.tiangolo.com', what: { en: 'Quick to write, and close to data and AI tools.', ar: 'سريعة الكتابة وقريبة من أدوات البيانات والذكاء الاصطناعي.' } }
+      - { name: Go, lang: '', url: 'https://go.dev', what: { en: 'Small, fast programs that handle many users.', ar: 'برامج صغيرة وسريعة تخدم مستخدمين كثيرين.' } }
+      - { name: Spring Boot, lang: Java or Kotlin, url: 'https://spring.io/projects/spring-boot', what: { en: 'Common in banks and large companies.', ar: 'شائع في البنوك والشركات الكبيرة.' } }
+      - { name: Dart shelf, lang: Dart, url: 'https://dart.dev/server', what: { en: 'One language on both sides.', ar: 'لغة واحدة على الجانبين.' } }

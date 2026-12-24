@@ -1,0 +1,18 @@
+- q: { en: 'Which folder holds almost all the code you write?', ar: 'أي مجلد يحتوي على كل الكود الذي تكتبه تقريبًا؟' }
+  options: ['`lib/`', '`android/`', '`build/`']
+  answer: 0
+  why: { en: '`lib/` is shared by every system. `build/` is generated and can be deleted at any time.', ar: '`lib/` مشترك بين كل الأنظمة. أما `build/` فمولّد ويمكن حذفه في أي وقت.' }
+- q: { en: 'In `version: 1.4.0+12`, what is the 12?', ar: 'ما معنى 12 في `version: 1.4.0+12`؟' }
+  options:
+    - { en: 'The number of files', ar: 'عدد الملفات' }
+    - { en: 'The build number, which grows with every store upload', ar: 'رقم البناء، ويزيد مع كل رفع إلى المتجر' }
+    - { en: 'The Flutter version', ar: 'إصدار Flutter' }
+  answer: 1
+  why: { en: 'A store refuses an upload whose build number it has already seen.', ar: 'يرفض المتجر أي رفع يحمل رقم بناء سبق أن استلمه.' }
+- q: { en: 'A tutorial from 2023 imports `package:flutter/material.dart`, and your new project uses `material_ui`. What do you do with its code?', ar: 'درس من عام 2023 يستورد `package:flutter/material.dart` ومشروعك الجديد يستخدم `material_ui`. ماذا تفعل بكوده؟' }
+  options:
+    - { en: 'Keep both imports in different files', ar: 'أبقي الاستيرادين في ملفات مختلفة' }
+    - { en: 'Change its import to `material_ui`', ar: 'أغيّر استيراده إلى `material_ui`' }
+    - { en: 'Install an old Flutter', ar: 'أثبّت إصدارًا قديمًا من Flutter' }
+  answer: 1
+  why: { en: 'The widget names are the same. Mixing the two libraries in one app is what breaks.', ar: 'أسماء العناصر واحدة. والذي يسبب المشكلة هو خلط المكتبتين في تطبيق واحد.' }

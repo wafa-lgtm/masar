@@ -1,0 +1,14 @@
+- q: { en: 'You add a new class to a `sealed` family. What happens in every `switch` over it?', ar: 'أضفت صنفًا جديدًا إلى عائلة `sealed`. ماذا يحدث في كل `switch` تتعامل معها؟' }
+  options:
+    - { en: 'The new case is silently ignored', ar: 'تُتجاهل الحالة الجديدة بصمت' }
+    - { en: 'The compiler reports each one that does not handle it', ar: 'يبلّغ المترجم عن كل واحدة لا تعالجها' }
+    - { en: 'The app crashes at that point', ar: 'ينهار التطبيق عندها' }
+  answer: 1
+  why: { en: 'That is the main reason to use `sealed`. A `_` case would hide this help, so avoid it here.', ar: 'هذا هو السبب الرئيسي لاستخدام `sealed`. ووجود حالة `_` يخفي هذه المساعدة، فتجنبها هنا.' }
+- q: { en: 'What does `final (name, age) = person();` need?', ar: 'ماذا يتطلب `final (name, age) = person();`؟' }
+  options:
+    - { en: 'A function that returns a record of two values', ar: 'دالة تعيد سجلًا من قيمتين' }
+    - { en: 'A function that returns a list', ar: 'دالة تعيد قائمة' }
+    - { en: 'A class called `person`', ar: 'صنفًا اسمه `person`' }
+  answer: 0
+  why: { en: 'Round brackets match a record. A list would need `[name, age]`.', ar: 'الأقواس المستديرة تطابق السجل. أما القائمة فتحتاج إلى `[name, age]`.' }
