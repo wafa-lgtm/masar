@@ -1,0 +1,18 @@
+- q: { en: 'A loop runs 5,000 times, and only one item is wrong. What helps most?', ar: 'تعمل حلقة 5000 مرة وعنصر واحد فقط خاطئ. ما الأنفع؟' }
+  options:
+    - { en: 'A breakpoint, and pressing Continue 5,000 times', ar: 'نقطة توقف وضغط Continue خمسة آلاف مرة' }
+    - { en: 'A conditional breakpoint', ar: 'نقطة توقف مشروطة' }
+    - { en: 'Reading all the code again', ar: 'قراءة الكود كله من جديد' }
+  answer: 1
+  why: { en: 'It stops only when your condition is true.', ar: 'تتوقف فقط عندما يتحقق شرطك.' }
+- q: { en: 'What does Step over do at a function call?', ar: 'ماذا يفعل Step over عند استدعاء دالة؟' }
+  options:
+    - { en: 'Skips the call', ar: 'يتجاهل الاستدعاء' }
+    - { en: 'Runs the call and stops at the next line', ar: 'ينفذ الاستدعاء ويتوقف عند السطر التالي' }
+    - { en: 'Goes into the function', ar: 'يدخل إلى الدالة' }
+  answer: 1
+  why: { en: 'The function runs in full. You just don’t watch it. Step into goes inside.', ar: 'تُنفَّذ الدالة كاملة لكنك لا تشاهدها. أما Step into فيدخل إليها.' }
+- q: { en: 'A box is wider than you expect. Which DevTools view do you open?', ar: 'مربع أعرض مما تتوقع. أي نافذة من DevTools تفتح؟' }
+  options: ['Memory', 'Inspector', 'Network']
+  answer: 1
+  why: { en: 'It shows the constraints a widget got and the size it chose.', ar: 'تعرض القيود التي استلمها العنصر والحجم الذي اختاره.' }

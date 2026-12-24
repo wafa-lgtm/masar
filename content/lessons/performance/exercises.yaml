@@ -1,0 +1,22 @@
+- id: lazy
+  title: { en: Two thousand songs, ar: ألفا أغنية }
+  task:
+    en: |
+      The screen builds all 2,000 rows at once, and sorts the songs again on every rebuild. Repair both:
+
+      1. Only the visible rows are built.
+      2. `sortSongs` runs once, however often the heart is pressed.
+      3. The songs still appear in order, starting with `Song 0001`.
+    ar: |
+      تبني الشاشة 2000 صف دفعة واحدة وترتّب الأغاني من جديد مع كل إعادة بناء. أصلح الأمرين:
+
+      1. تُبنى الصفوف الظاهرة فقط.
+      2. تعمل `sortSongs` مرة واحدة مهما ضُغط القلب.
+      3. تبقى الأغاني مرتبة وتبدأ بـ `Song 0001`.
+  hints:
+    - { en: '`ListView.builder(itemCount: songs.length, itemBuilder: (context, i) => SongRow(songs[i]))`', ar: '`ListView.builder(itemCount: songs.length, itemBuilder: (context, i) => SongRow(songs[i]))`' }
+    - { en: 'Make the sorted list a field: `late final songs = sortSongs(library);`', ar: 'اجعل القائمة المرتبة حقلًا: `late final songs = sortSongs(library);`' }
+  checks:
+    - { en: 'Fewer than 100 rows are built', ar: 'تُبنى أقل من 100 صف' }
+    - { en: 'The songs are in order', ar: 'الأغاني مرتبة' }
+    - { en: 'Pressing the heart sorts nothing again', ar: 'ضغط القلب لا يعيد الترتيب' }

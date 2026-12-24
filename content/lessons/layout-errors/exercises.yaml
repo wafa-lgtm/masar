@@ -1,0 +1,21 @@
+- id: chat
+  title: { en: A chat screen in pieces, ar: شاشة محادثة معطلة }
+  task:
+    en: |
+      This chat screen shows nothing but errors. Repair it, without removing anything:
+
+      - The messages fill the space above and can be scrolled.
+      - The text field and the send button share the bottom row.
+    ar: |
+      لا تعرض شاشة المحادثة هذه سوى الأخطاء. أصلحها دون حذف أي شيء:
+
+      - تملأ الرسائل المساحة العلوية ويمكن تمريرها.
+      - يتقاسم حقل النص وزر الإرسال الصف السفلي.
+  hints:
+    - { en: 'Look for the two parents that say “no limit”: a `Column` with a list, and a `Row` with a text field.', ar: 'ابحث عن الأبوين اللذين يقولان «بلا حدود»: ‏`Column` فيه قائمة، و`Row` فيه حقل نص.' }
+    - { en: 'Both times the cure is `Expanded`.', ar: 'العلاج في المرتين هو `Expanded`.' }
+    - { en: 'Then a third error appears: an `Expanded` whose parent is a `Padding`. Swap the two.', ar: 'ثم يظهر خطأ ثالث: ‏`Expanded` أبوه `Padding`. بدّل بينهما.' }
+  checks:
+    - { en: 'No errors', ar: 'لا أخطاء' }
+    - { en: 'Text field and button are both visible, side by side', ar: 'حقل النص والزر ظاهران جنبًا إلى جنب' }
+    - { en: 'The messages fill the space above', ar: 'تملأ الرسائل المساحة العلوية' }

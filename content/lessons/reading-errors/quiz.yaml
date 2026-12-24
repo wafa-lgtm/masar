@@ -1,0 +1,20 @@
+- q: { en: 'Which line of a stack trace do you open first?', ar: 'أي سطر من أثر المكدس تفتح أولًا؟' }
+  options:
+    - { en: 'The very last one', ar: 'السطر الأخير' }
+    - { en: 'The topmost one that is in your own code', ar: 'أعلى سطر يقع في كودك أنت' }
+    - { en: 'The topmost one, even inside Flutter', ar: 'أعلى سطر حتى لو كان داخل Flutter' }
+  answer: 1
+  why: { en: 'From there, go down through the callers to the cause.', ar: 'ومن هناك انزل عبر الدوال المستدعية حتى تصل إلى السبب.' }
+- q: { en: 'The console shows twelve errors after one press. Where do you start?', ar: 'تظهر اثنتا عشرة رسالة خطأ بعد ضغطة واحدة. من أين تبدأ؟' }
+  options:
+    - { en: 'With the first', ar: 'من الأولى' }
+    - { en: 'With the last', ar: 'من الأخيرة' }
+    - { en: 'With the longest', ar: 'من الأطول' }
+  answer: 0
+  why: { en: 'Later ones are often caused by the first.', ar: 'كثيرًا ما تكون البقية نتيجة للأولى.' }
+- q: { en: 'In a release build, a part of the screen is a grey box. What is it?', ar: 'في نسخة الإصدار يظهر جزء من الشاشة مربعًا رماديًا. ما هو؟' }
+  options:
+    - { en: 'A picture that is still loading', ar: 'صورة ما زالت تُحمّل' }
+    - { en: 'A widget whose `build` threw an exception', ar: 'عنصر رمت دالته `build` استثناءً' }
+  answer: 1
+  why: { en: 'In debug mode, the same place is red and shows the message.', ar: 'في وضع التصحيح يكون المكان نفسه أحمر ويعرض الرسالة.' }

@@ -1,0 +1,14 @@
+- q: { en: 'What does `0.0<=h<=Infinity` tell you?', ar: 'ماذا تعني `0.0<=h<=Infinity`؟' }
+  options:
+    - { en: 'The widget may be as high as it likes', ar: 'يمكن للعنصر أن يكون بأي ارتفاع يريده' }
+    - { en: 'The widget has no height', ar: 'العنصر بلا ارتفاع' }
+    - { en: 'The screen is endless', ar: 'الشاشة لا نهاية لها' }
+  answer: 0
+  why: { en: 'Fine for a `Text`. Impossible for a `ListView`, which wants all it can get.', ar: 'هذا مناسب لـ `Text`، ومستحيل لـ `ListView` التي تريد كل ما تستطيع أخذه.' }
+- q: { en: 'The last message is `RenderBox was not laid out`. What do you do?', ar: 'آخر رسالة هي `RenderBox was not laid out`. ماذا تفعل؟' }
+  options:
+    - { en: 'Search for that message', ar: 'أبحث عن تلك الرسالة' }
+    - { en: 'Scroll up to the first error', ar: 'أصعد إلى أول خطأ' }
+    - { en: 'Restart the computer', ar: 'أعيد تشغيل الحاسوب' }
+  answer: 1
+  why: { en: 'A box was not laid out because something went wrong before it.', ar: 'لم يُخطَّط المربع لأن شيئًا تعطل قبله.' }

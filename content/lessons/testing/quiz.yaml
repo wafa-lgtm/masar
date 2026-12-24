@@ -1,0 +1,11 @@
+- q: { en: 'After `tester.tap(…)`, the test still sees the old text. What is missing?', ar: 'بعد `tester.tap(…)` ما زال الاختبار يرى النص القديم. ما الناقص؟' }
+  options: ['`await tester.pump()`', '`setState`', '`runApp`']
+  answer: 0
+  why: { en: 'In tests, time stands still. `pump` draws the next frame.', ar: 'الوقت متوقف في الاختبارات، و`pump` ترسم الإطار التالي.' }
+- q: { en: 'Which inputs find the most bugs?', ar: 'أي المدخلات تكشف أكثر الأخطاء؟' }
+  options:
+    - { en: 'Typical ones in the middle', ar: 'القيم المعتادة في الوسط' }
+    - { en: 'Those at the edges: empty, zero, the last allowed value', ar: 'القيم عند الأطراف: فارغ وصفر وآخر قيمة مسموحة' }
+    - { en: 'Random ones', ar: 'القيم العشوائية' }
+  answer: 1
+  why: { en: '`<` or `<=` is the most common question that goes wrong.', ar: 'الاختيار بين `<` و`<=` هو أكثر ما يقع فيه الخطأ.' }

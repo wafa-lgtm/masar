@@ -1,0 +1,19 @@
+- id: wrong
+  title: { en: Wrong, but no error, ar: نتيجة خاطئة بلا خطأ }
+  task:
+    en: |
+      `longestStreak` should give the length of the longest run of `true` values, for example the most days in a row on which someone practised.
+
+      `[true, true, false, true]` should give 2. It gives a wrong number and no error. **Step through** it, watch `current` and `best`, and find the two bugs.
+    ar: |
+      يجب أن تعطي `longestStreak` طول أطول سلسلة متتالية من القيم `true`، مثل أكبر عدد من الأيام المتتالية التي تدرّب فيها شخص.
+
+      يجب أن تعطي `[true, true, false, true]` القيمة 2، لكنها تعطي رقمًا خاطئًا بلا أي خطأ. **تتبّعها خطوة خطوة** وراقب `current` و`best` واعثر على الخطأين.
+  hints:
+    - { en: 'What happens to `current` at the `false`? What should happen?', ar: 'ماذا يحدث لـ `current` عند القيمة `false`؟ وماذا يجب أن يحدث؟' }
+    - { en: 'Try `[true, true]`. When is `best` updated? Is it ever, if the list ends with `true`?', ar: 'جرّب `[true, true]`. متى تتحدث `best`؟ وهل تتحدث أصلًا إذا انتهت القائمة بـ `true`؟' }
+    - { en: 'Set `current = 0` after a `false`, and compare with `best` right after counting up.', ar: 'اجعل `current = 0` بعد `false`، وقارن مع `best` بعد الزيادة مباشرة.' }
+  checks:
+    - { en: '`[true, true, false, true]` gives 2', ar: '`[true, true, false, true]` تعطي 2' }
+    - { en: 'Works when the longest run is at the end', ar: 'تعمل عندما تكون أطول سلسلة في النهاية' }
+    - { en: 'An empty list, or only `false`, gives 0', ar: 'القائمة الفارغة أو التي كلها `false` تعطي 0' }

@@ -1,0 +1,22 @@
+- id: trace
+  title: { en: Follow the trace, ar: تتبّع الأثر }
+  task:
+    en: |
+      Run the program. It crashes with `Bad state: No element`. Follow the stack trace to the cause and repair it:
+
+      - A shop without prices reports `New shop has no prices yet`.
+      - All other shops report as before.
+      - `cheapest` must not change the order of the list it receives. That is a second, silent bug.
+    ar: |
+      شغّل البرنامج. سيتعطل بالخطأ `Bad state: No element`. تتبّع أثر المكدس إلى السبب وأصلحه:
+
+      - المتجر الذي لا أسعار له يعطي `New shop has no prices yet`.
+      - بقية المتاجر تعطي النتيجة السابقة نفسها.
+      - يجب ألا تغيّر `cheapest` ترتيب القائمة التي تستلمها. هذا خطأ ثانٍ صامت.
+  hints:
+    - { en: 'Decide in `report`: `if (prices.isEmpty) return ''…'';`', ar: 'اتخذ القرار في `report`: ‏`if (prices.isEmpty) return ''…'';`' }
+    - { en: '`prices..sort()` sorts the caller’s own list. Copy it first: `[...prices]..sort()`.', ar: 'ترتّب `prices..sort()` قائمة المستدعي نفسها. انسخها أولًا: `[...prices]..sort()`.' }
+  checks:
+    - { en: 'A shop without prices no longer crashes', ar: 'المتجر بلا أسعار لم يعد يعطّل البرنامج' }
+    - { en: 'Other shops report as before', ar: 'بقية المتاجر كما كانت' }
+    - { en: 'The list keeps its order', ar: 'تحافظ القائمة على ترتيبها' }

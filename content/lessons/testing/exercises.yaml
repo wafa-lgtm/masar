@@ -1,0 +1,21 @@
+- id: hunter
+  title: { en: Write the test that finds the bug, ar: اكتب الاختبار الذي يجد الخطأ }
+  task:
+    en: |
+      The rule for tickets: **under 6 is free, 6 to 17 costs 5, 18 to 64 costs 10, from 65 costs 7.**
+
+      Write `isCorrect`. It receives a price function and says whether that function follows the rule. We will hand it one right function and four with a bug. Your test must accept the right one and catch all four.
+    ar: |
+      قاعدة التذاكر: **تحت 6 سنوات مجانًا، ومن 6 إلى 17 بـ 5، ومن 18 إلى 64 بـ 10، ومن 65 بـ 7.**
+
+      اكتب `isCorrect`. تستلم دالة أسعار وتقول هل تتبع القاعدة. سنمرر إليها دالة صحيحة وأربع دوال فيها خطأ. يجب أن يقبل اختبارك الصحيحة ويكشف الأربع كلها.
+  hints:
+    - { en: 'Bugs live at the edges. Test the last age of each group and the first of the next: 5 and 6, 17 and 18, 64 and 65.', ar: 'تعيش الأخطاء عند الأطراف. اختبر آخر عمر في كل فئة وأول عمر في التالية: 5 و6، و17 و18، و64 و65.' }
+    - { en: 'One bug is only at age 0.', ar: 'أحد الأخطاء يظهر عند العمر 0 فقط.' }
+    - { en: 'Put the pairs into a map: `{0: 0, 5: 0, 6: 5, …}` and check them with `every`.', ar: 'ضع الأزواج في خريطة: `{0: 0, 5: 0, 6: 5, …}` وافحصها بواسطة `every`.' }
+  checks:
+    - { en: 'Accepts the right function', ar: 'يقبل الدالة الصحيحة' }
+    - { en: 'Catches: children start at 5', ar: 'يكشف: فئة الأطفال تبدأ من 5' }
+    - { en: 'Catches: adults start at 19', ar: 'يكشف: فئة البالغين تبدأ من 19' }
+    - { en: 'Catches: seniors start at 66', ar: 'يكشف: فئة الكبار تبدأ من 66' }
+    - { en: 'Catches: newborns pay', ar: 'يكشف: المولود الجديد يدفع' }

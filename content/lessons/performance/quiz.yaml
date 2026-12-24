@@ -1,0 +1,10 @@
+- q: { en: 'In which mode do you measure speed?', ar: 'في أي وضع تقيس السرعة؟' }
+  options: ['Debug', 'Profile']
+  answer: 1
+  why: { en: 'Debug mode carries many extra checks and is far slower than what people get.', ar: 'يحمل وضع التصحيح فحوصًا إضافية كثيرة، وهو أبطأ بكثير مما يحصل عليه الناس.' }
+- q: { en: 'A calculation of two seconds freezes the app. Does `async` with `await` help?', ar: 'تجمّد عملية حسابية من ثانيتين التطبيق. هل تنفع `async` مع `await`؟' }
+  options:
+    - { en: 'Yes, always', ar: 'نعم دائمًا' }
+    - { en: 'No. It needs an isolate, for example through `compute`', ar: 'لا، تحتاج إلى isolate مثلًا عبر `compute`' }
+  answer: 1
+  why: { en: '`await` is for waiting. A calculation keeps the one thread busy, so give it to a second worker.', ar: '`await` للانتظار. أما الحساب فيشغل الخيط الوحيد، فأعطه لعامل ثانٍ.' }
