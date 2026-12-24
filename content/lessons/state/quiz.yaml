@@ -1,0 +1,15 @@
+- q: { en: 'You press a button. A `print` shows that the variable changed, but the screen did not. What is missing?', ar: 'تضغط زرًا فيظهر في `print` أن المتغير تغيّر، لكن الشاشة لم تتغير. ما الناقص؟' }
+  options: ['`setState`', '`await`', '`const`']
+  answer: 0
+  why: { en: 'Flutter only calls `build` again when you tell it that something changed.', ar: 'لا يستدعي Flutter الدالة `build` من جديد إلا إذا أخبرته أن شيئًا تغيّر.' }
+- q: { en: 'Where do you start loading data for a screen?', ar: 'أين تبدأ تحميل بيانات الشاشة؟' }
+  options: ['`build`', '`initState`', '`dispose`']
+  answer: 1
+  why: { en: '`initState` runs once. `build` would load again and again.', ar: 'تُنفَّذ `initState` مرة واحدة، أما `build` فستعيد التحميل مرارًا.' }
+- q: { en: 'Two widgets need the same value. Where do you keep it?', ar: 'يحتاج عنصران إلى القيمة نفسها. أين تحتفظ بها؟' }
+  options:
+    - { en: 'In both, and copy it across', ar: 'في كليهما مع النسخ بينهما' }
+    - { en: 'In their nearest common parent', ar: 'في أقرب أب مشترك لهما' }
+    - { en: 'In a global variable', ar: 'في متغير عام' }
+  answer: 1
+  why: { en: 'Then there is one truth. The parent hands down the value and a callback.', ar: 'عندها توجد حقيقة واحدة، ويمرر الأب القيمة ودالة لتغييرها.' }

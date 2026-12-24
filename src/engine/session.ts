@@ -12,7 +12,7 @@ const RUN = 'lib/run/';
 
 export interface Status { phase: 'idle' | 'download' | 'start' | 'ready' | 'error'; done: number; total: number; error?: string }
 export interface Owner { diagnostics(d: Diagnostic[]): void; lost(): void }
-export interface RunResult { ok: boolean; compileError?: string }
+export interface RunResult { ok: boolean; compileError?: string; crashed?: boolean }
 
 declare global {
   interface Window {
@@ -111,6 +111,7 @@ class Session {
       return { ok: true };
     } catch (e: any) {
       if (e.code === 7101) return { ok: false, compileError: e.message };
+      if (/Encountered while compiling/.test(e.message)) return { ok: false, crashed: true };
       if (this.sandbox !== sandbox || e.code === 7001) return { ok: false };
       return { ok: true }; // main() threw; the console already has the message.
     }
@@ -132,8 +133,18 @@ class Session {
   async hotRestart() { await this.sandbox?.hotRestart(); }
   async connectDevTools(port: MessagePort) { await this.sandbox?.connectService(port); }
 
-  check(owner: Owner, container: HTMLElement, code: string, check: string, onLine: (l: ConsoleLine) => void) {
-    return this.launch(owner, container, 'test.dart', { 'main.dart': window.masarGuard?.(code) ?? code, 'test.dart': check }, onLine);
+  async check(owner: Owner, container: HTMLElement, code: string, check: string, onLine: (l: ConsoleLine) => void): Promise<RunResult> {
+    await this.start();
+    const main = { 'main.dart': window.masarGuard?.(code) ?? code };
+    const r = await this.launch(owner, container, 'test.dart', { ...main, 'test.dart': check }, onLine);
+    if (!r.crashed) return r;
+    // The compiler gives up without a message when a check uses a class that does not exist.
+    // Compile the learner's file alone for its own errors, then look for the missing name.
+    const alone = await this.launch(owner, container, 'main.dart', main, () => {});
+    await this.stop();
+    if (alone.compileError) return alone;
+    const missing = [...check.matchAll(/\buser\.(\w+)/g)].map((m) => m[1]).find((name) => !new RegExp(`\\b${name}\\b`).test(code)) ?? '';
+    return { ok: false, compileError: `lib/run/test.dart:1:1: Error: Undefined name '${missing}'.` };
   }
   trace(owner: Owner, container: HTMLElement, code: string, onLine: (l: ConsoleLine) => void) {
     return this.launch(owner, container, 'main.dart', { 'main.dart': window.masarInstrument!(code) }, onLine);

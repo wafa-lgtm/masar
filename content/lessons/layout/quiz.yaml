@@ -1,0 +1,20 @@
+- q: { en: 'Who decides where a child is placed?', ar: 'من يقرر أين يوضع الابن؟' }
+  options:
+    - { en: 'The child', ar: 'الابن نفسه' }
+    - { en: 'Its parent', ar: 'أبوه' }
+    - { en: 'The operating system', ar: 'نظام التشغيل' }
+  answer: 1
+  why: { en: 'Constraints go down, sizes go up, and the parent sets the position.', ar: 'القيود تنزل، والأحجام تصعد، والأب يحدد الموضع.' }
+- q: { en: 'A `ListView` inside a `Column` gives `unbounded height`. What is the usual cure?', ar: 'يعطي `ListView` داخل `Column` الخطأ `unbounded height`. ما العلاج المعتاد؟' }
+  options:
+    - { en: 'Wrap the list in `Expanded`', ar: 'لفّ القائمة في `Expanded`' }
+    - { en: 'Wrap the list in `Center`', ar: 'لفّ القائمة في `Center`' }
+    - { en: 'Add `setState`', ar: 'إضافة `setState`' }
+  answer: 0
+  why: { en: '`Expanded` turns “as high as you like” into a real number: the space that is left.', ar: 'يحوّل `Expanded` عبارة «خذ ما تشاء» إلى رقم حقيقي هو المساحة الباقية.' }
+- q: { en: 'In a `Column`, what does `crossAxisAlignment` control?', ar: 'في `Column`، ماذا يضبط `crossAxisAlignment`؟' }
+  options:
+    - { en: 'The horizontal position of the children', ar: 'الموضع الأفقي للأبناء' }
+    - { en: 'The vertical position of the children', ar: 'الموضع العمودي للأبناء' }
+  answer: 0
+  why: { en: 'The main axis of a column is vertical, so the cross axis is horizontal.', ar: 'المحور الرئيسي للعمود عمودي، فيكون المحور العرضي أفقيًا.' }

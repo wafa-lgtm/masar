@@ -1,0 +1,24 @@
+- id: snack
+  title: { en: Ask before deleting, ar: اسأل قبل الحذف }
+  task:
+    en: |
+      Pressing the bin icon deletes at once. Change `_delete`:
+
+      1. Show an `AlertDialog` with the title `Delete all photos?` and two buttons, `Cancel` and `Delete`.
+      2. After `Cancel`, nothing changes.
+      3. After `Delete`, the text becomes `0 photos` and a snack bar says `Deleted`.
+    ar: |
+      الضغط على أيقونة السلة يحذف فورًا. عدّل `_delete`:
+
+      1. اعرض `AlertDialog` عنوانه `Delete all photos?` وفيه زران هما `Cancel` و`Delete`.
+      2. بعد `Cancel` لا يتغير شيء.
+      3. بعد `Delete` يصبح النص `0 photos` ويظهر شريط صغير (snack bar) يقول `Deleted`.
+  hints:
+    - { en: 'The sample in this lesson has the whole dialog. The buttons answer with `Navigator.pop(context, true)` or `false`.', ar: 'في هذا الدرس مثال كامل للحوار. يجيب الزران بواسطة `Navigator.pop(context, true)` أو `false`.' }
+    - { en: 'After the `await`: `if (yes != true || !mounted) return;`', ar: 'بعد `await`: ‏`if (yes != true || !mounted) return;`' }
+    - { en: '`ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(''Deleted'')));`', ar: '`ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text(''Deleted'')));`' }
+  checks:
+    - { en: 'The bin opens a dialog with the question', ar: 'تفتح السلة حوارًا فيه السؤال' }
+    - { en: '`Cancel` keeps the photos', ar: '`Cancel` يبقي الصور' }
+    - { en: '`Delete` removes them', ar: '`Delete` يحذفها' }
+    - { en: 'The snack bar says `Deleted`', ar: 'الشريط الصغير يقول `Deleted`' }

@@ -1,0 +1,14 @@
+- q: { en: 'What does `Theme.of(context)` do?', ar: 'ماذا تفعل `Theme.of(context)`؟' }
+  options:
+    - { en: 'Creates a new theme', ar: 'تنشئ سمة جديدة' }
+    - { en: 'Walks up the tree and finds the nearest theme', ar: 'تصعد في الشجرة وتجد أقرب سمة' }
+    - { en: 'Changes the theme of the whole app', ar: 'تغيّر سمة التطبيق كله' }
+  answer: 1
+  why: { en: '`context` is the widget’s place in the tree. The same trick finds the navigator, the screen size and more.', ar: '`context` هو مكان العنصر في الشجرة. وبالطريقة نفسها تصل إلى الـ Navigator وحجم الشاشة وغيرهما.' }
+- q: { en: '`const Text(name)` gives `Not a constant expression`. Why?', ar: 'تعطي `const Text(name)` الخطأ `Not a constant expression`. لماذا؟' }
+  options:
+    - { en: '`name` is only known when the app runs', ar: 'لأن `name` لا تُعرف إلا أثناء التشغيل' }
+    - { en: '`Text` can never be constant', ar: 'لأن `Text` لا يمكن أن يكون ثابتًا أبدًا' }
+    - { en: 'The quotes are missing', ar: 'لأن علامات الاقتباس ناقصة' }
+  answer: 0
+  why: { en: 'Everything inside a `const` must be fixed when compiling. Remove `const` here.', ar: 'يجب أن يكون كل ما داخل `const` ثابتًا وقت الترجمة. احذف `const` هنا.' }

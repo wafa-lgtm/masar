@@ -1,0 +1,8 @@
+- q: { en: 'Which line keeps text readable in light and in dark mode?', ar: 'أي سطر يبقي النص مقروءًا في الوضعين الفاتح والداكن؟' }
+  options: ['`color: Colors.black`', '`color: Theme.of(context).colorScheme.onSurface`', '`color: Colors.white`']
+  answer: 1
+  why: { en: '`onSurface` always contrasts with `surface`, in whichever mode the app is.', ar: 'يتباين `onSurface` دائمًا مع `surface` في أي وضع كان التطبيق.' }
+- q: { en: 'How do you disable a button?', ar: 'كيف تعطّل زرًا؟' }
+  options: ['`onPressed: null`', '`onPressed: () {}`', '`enabled: false`']
+  answer: 0
+  why: { en: 'An empty function still looks and feels like a working button. `null` turns it grey.', ar: 'الدالة الفارغة تبقي الزر بمظهر زر يعمل، أما `null` فتجعله رماديًا.' }

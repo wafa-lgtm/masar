@@ -34,6 +34,10 @@ await page.evaluate(async () => {
   const { sessions } = await import('/src/engine/session.ts');
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;top:0;left:0;width:393px;height:700px;z-index:99;background:#fff';
+  const style = document.createElement('style');
+  style.textContent = '.check-stage iframe{width:100%;height:100%;border:0}';
+  box.className = 'check-stage';
+  document.head.append(style);
   document.body.append(box);
   const owner = { diagnostics() {}, lost() {} };
   window.job = async (kind, code, check) => {
@@ -62,7 +66,7 @@ for (const j of jobs.filter((x) => x.id.includes(filter))) {
     if (!passed) fail(`${j.id} (solution)`, say(good) || `only ${good.results.length} of ${j.n} results`);
     const start = await page.evaluate(([k, c, t]) => job(k, c, t), [j.kind, j.start, j.check]);
     const failed = start.compileError || start.results.some((x) => !x?.ok);
-    if (!failed) fail(`${j.id} (start)`, 'the starting code already passes');
+    if (!failed) fail(`${j.id} (start)`, `the starting code already passes\n${JSON.stringify(start).slice(0, 600)}`);
     if (passed && failed) console.log(`ok   ${j.id}  start: ${start.compileError ? 'does not compile' : `${start.results.filter((x) => x?.ok).length}/${j.n}`}`);
   } else {
     const r = await page.evaluate(([k, c]) => job(k, c), [j.kind, j.code]);

@@ -1,0 +1,22 @@
+- id: profile
+  title: { en: Repair the message row, ar: أصلح صف الرسالة }
+  task:
+    en: |
+      This row of a chat app overflows on the right. Repair it:
+
+      1. The message takes the space that is left between the picture and the time.
+      2. The message stays on **one line** and ends in `…` when it is too long.
+      3. The time stays fully visible at the end of the row.
+    ar: |
+      هذا الصف من تطبيق محادثة يتجاوز الشاشة. أصلحه:
+
+      1. تأخذ الرسالة المساحة الباقية بين الصورة والوقت.
+      2. تبقى الرسالة في **سطر واحد** وتنتهي بـ `…` عندما تطول.
+      3. يبقى الوقت ظاهرًا كاملًا في نهاية الصف.
+  hints:
+    - { en: 'Which child is too long? Wrap the `Column` in `Expanded`.', ar: 'أي ابن أطول من اللازم؟ لفّ الـ `Column` في `Expanded`.' }
+    - { en: '`Text` has `maxLines: 1` and `overflow: TextOverflow.ellipsis`.', ar: 'في `Text` المعاملان `maxLines: 1` و`overflow: TextOverflow.ellipsis`.' }
+  checks:
+    - { en: 'Nothing overflows', ar: 'لا شيء يتجاوز المساحة' }
+    - { en: 'The message has one line and an ellipsis', ar: 'الرسالة في سطر واحد مع علامة الحذف' }
+    - { en: 'The time is inside the screen, at the end', ar: 'الوقت داخل الشاشة في نهاية الصف' }

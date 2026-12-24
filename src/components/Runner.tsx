@@ -129,9 +129,11 @@ export function Runner(p: RunnerProps) {
     store.saveCode(p.storageKey, text.current === p.code ? null : text.current);
     await session.start();
     setCached(true);
-    void session.analyze(owner.current, text.current).catch(() => {});
     await new Promise(requestAnimationFrame); // The stage must exist before the program draws into it.
   }
+
+  /** Analysis shares the compiler's thread, so it starts after the first result is on screen. */
+  function analyzeLater() { if (alive.current && session.status.value.phase === 'ready') void session.analyze(owner.current, text.current).catch(() => {}); }
 
   async function run() {
     if (busy) return;
@@ -142,7 +144,7 @@ export function Runner(p: RunnerProps) {
       const r = await session.run(owner.current, box, text.current, (l) => { push(l); noteRuntime(l); });
       if (r.compileError) failCompile(r.compileError);
       setRunning(r.ok && flutter); setRan(r.ok);
-    } catch { /* the status line shows why */ } finally { setBusy(''); }
+    } catch { /* the status line shows why */ } finally { setBusy(''); analyzeLater(); }
   }
   async function reload() {
     setBusy('run'); setCompileErrors([]);
@@ -174,7 +176,7 @@ export function Runner(p: RunnerProps) {
       setLines(events.filter((e) => !isEvent(e.message)));
       setRan(true);
       if (built.moments.length) setTrace(built);
-    } catch { /* status line */ } finally { setBusy(''); await session.stop(); }
+    } catch { /* status line */ } finally { setBusy(''); await session.stop(); analyzeLater(); }
   }
 
   async function check() {
@@ -207,7 +209,7 @@ export function Runner(p: RunnerProps) {
       setResults(found.map((f) => f ?? { ok: false, detail: '' }));
       store.attempt(id, passed);
       setRunning(flutter);
-    } catch { setResults(null); } finally { setBusy(''); }
+    } catch { setResults(null); } finally { setBusy(''); analyzeLater(); }
   }
 
   function reset() { text.current = p.code; if (editor.current) editor.current.text = p.code; store.saveCode(p.storageKey, null); clearOutput(); setResults(null); }

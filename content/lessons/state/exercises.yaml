@@ -1,0 +1,23 @@
+- id: likes
+  title: { en: A like button, ar: زر إعجاب }
+  task:
+    en: |
+      Make the heart work:
+
+      - It starts empty (`Icons.favorite_border`), with the text `10 likes`.
+      - One press fills it (`Icons.favorite`) and shows `11 likes`.
+      - A second press takes the like back.
+    ar: |
+      اجعل القلب يعمل:
+
+      - يبدأ فارغًا (`Icons.favorite_border`) مع النص `10 likes`.
+      - ضغطة واحدة تملؤه (`Icons.favorite`) وتعرض `11 likes`.
+      - ضغطة ثانية تسحب الإعجاب.
+  hints:
+    - { en: 'You need one variable only: `bool _liked = false;`. The number follows from it.', ar: 'تحتاج إلى متغير واحد فقط: `bool _liked = false;`، والعدد ينتج منه.' }
+    - { en: '`Text(''${_liked ? 11 : 10} likes'')`', ar: '`Text(''${_liked ? 11 : 10} likes'')`' }
+    - { en: 'Change the variable inside `setState(() { … })`.', ar: 'غيّر المتغير داخل `setState(() { … })`.' }
+  checks:
+    - { en: 'Starts with an empty heart and `10 likes`', ar: 'يبدأ بقلب فارغ و`10 likes`' }
+    - { en: 'The first press gives a full heart and `11 likes`', ar: 'الضغطة الأولى تعطي قلبًا ممتلئًا و`11 likes`' }
+    - { en: 'The second press goes back', ar: 'الضغطة الثانية تعود إلى البداية' }

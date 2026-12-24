@@ -1,0 +1,23 @@
+- id: badge
+  title: { en: Your own widget, ar: عنصرك الخاص }
+  task:
+    en: |
+      Write a widget `PriceTag` with two named, required fields: `label` (a `String`) and `price` (a `double`).
+
+      It shows the label and the price in one `Row`, the price with two digits after the point and a dollar sign: `Tea` and `$2.50`.
+
+      `main` already uses it twice.
+    ar: |
+      اكتب عنصرًا اسمه `PriceTag` فيه حقلان مسمّيان وإلزاميان: `label` من النوع `String` و`price` من النوع `double`.
+
+      يعرض الاسم والسعر في `Row` واحد، والسعر برقمين بعد الفاصلة ومعه علامة الدولار: `Tea` و`$2.50`.
+
+      تستخدمه `main` مرتين جاهزتين.
+  hints:
+    - { en: 'Copy the shape of `PersonCard` and change the names.', ar: 'انسخ شكل `PersonCard` وغيّر الأسماء.' }
+    - { en: 'A real dollar sign in text is `\$`: `''\$${price.toStringAsFixed(2)}''`.', ar: 'تُكتب علامة الدولار داخل النص هكذا `\$`: ‏`''\$${price.toStringAsFixed(2)}''`.' }
+  checks:
+    - { en: '`PriceTag` is on the screen twice', ar: '`PriceTag` موجود على الشاشة مرتين' }
+    - { en: 'Shows the names `Tea` and `Cake`', ar: 'يعرض الاسمين `Tea` و`Cake`' }
+    - { en: 'Shows `$2.50` and `$4.00`', ar: 'يعرض `$2.50` و`$4.00`' }
+    - { en: 'Name and price stand in one row', ar: 'الاسم والسعر في صف واحد' }
