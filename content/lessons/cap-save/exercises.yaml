@@ -1,0 +1,26 @@
+- id: repo
+  title: { en: Out and back again, ar: ذهابًا وإيابًا }
+  task:
+    en: |
+      Finish four things:
+
+      1. `Habit.toJson` gives a map with `id`, `name` and `done` (a list).
+      2. `Habit.fromJson` makes a habit out of such a map.
+      3. `HabitRepository.save` writes all habits as one JSON text.
+      4. `load` returns an empty list when there is no text, or a broken one.
+    ar: |
+      أكمل أربعة أشياء:
+
+      1. تعطي `Habit.toJson` خريطة فيها `id` و`name` و`done` (قائمة).
+      2. تصنع `Habit.fromJson` عادة من خريطة كهذه.
+      3. تكتب `HabitRepository.save` كل العادات كنص JSON واحد.
+      4. تعيد `load` قائمة فارغة عندما لا يوجد نص أو يكون تالفًا.
+  hints:
+    - { en: 'JSON knows no sets. Write `''done'': [...done]`, and read `{...(json[''done''] as List<dynamic>).cast<String>()}`.', ar: 'لا يعرف JSON المجموعات. اكتب `''done'': [...done]` واقرأ `{...(json[''done''] as List<dynamic>).cast<String>()}`.' }
+    - { en: '`_store.write(jsonEncode([for (final h in habits) h.toJson()]))`', ar: '`_store.write(jsonEncode([for (final h in habits) h.toJson()]))`' }
+    - { en: 'Broken text throws a `FormatException` in `jsonDecode`.', ar: 'يرمي النص التالف `FormatException` في `jsonDecode`.' }
+  checks:
+    - { en: '`toJson` has the right form', ar: '`toJson` بالشكل الصحيح' }
+    - { en: 'Saved habits come back unchanged', ar: 'تعود العادات المحفوظة كما كانت' }
+    - { en: 'The first start gives an empty list', ar: 'أول تشغيل يعطي قائمة فارغة' }
+    - { en: 'Broken text gives an empty list', ar: 'النص التالف يعطي قائمة فارغة' }

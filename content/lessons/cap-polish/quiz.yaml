@@ -1,0 +1,12 @@
+- q: { en: 'Why is undo often better than a question before deleting?', ar: 'لماذا يكون التراجع غالبًا أفضل من سؤال قبل الحذف؟' }
+  options:
+    - { en: 'It is less code', ar: 'لأنه كود أقل' }
+    - { en: 'People click questions away out of habit, and notice the mistake afterwards', ar: 'لأن الناس يغلقون الأسئلة بحكم العادة وينتبهون إلى الخطأ بعدها' }
+  answer: 1
+  why: { en: 'Ask only when something cannot be undone.', ar: 'اسأل فقط عندما لا يمكن التراجع.' }
+- q: { en: 'What do you check in release mode on a real device?', ar: 'ماذا تفحص في وضع الإصدار على جهاز حقيقي؟' }
+  options:
+    - { en: 'What only shows there: speed, permissions, and code that stood inside `assert`', ar: 'ما يظهر هناك فقط: السرعة والأذونات والكود الموجود داخل `assert`' }
+    - { en: 'Nothing, debug is the same', ar: 'لا شيء، فالتصحيح مثله' }
+  answer: 0
+  why: { en: 'Your users only ever see the release.', ar: 'لا يرى مستخدموك إلا نسخة الإصدار.' }

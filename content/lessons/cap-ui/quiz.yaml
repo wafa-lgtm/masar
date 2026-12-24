@@ -1,0 +1,7 @@
+- q: { en: 'Where does the rule “no empty names” belong?', ar: 'أين مكان القاعدة «لا أسماء فارغة»؟' }
+  options:
+    - { en: 'In the dialog only', ar: 'في الحوار فقط' }
+    - { en: 'In `HabitList.add`', ar: 'في `HabitList.add`' }
+    - { en: 'In `main`', ar: 'في `main`' }
+  answer: 1
+  why: { en: 'Then it holds for every way of adding one. The dialog may still show a friendly message.', ar: 'عندها تسري على كل طريقة للإضافة، ويمكن للحوار أن يعرض رسالة لطيفة أيضًا.' }

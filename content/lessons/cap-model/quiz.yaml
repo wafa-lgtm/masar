@@ -1,0 +1,6 @@
+- q: { en: 'Why does `toggled` return a new habit?', ar: 'لماذا تعيد `toggled` عادة جديدة؟' }
+  options:
+    - { en: 'Dart cannot change objects', ar: 'لا تستطيع Dart تغيير الكائنات' }
+    - { en: 'Nobody can change it unnoticed, and the old one is there for undo', ar: 'لا يستطيع أحد تغييرها دون ملاحظة، وتبقى القديمة للتراجع' }
+  answer: 1
+  why: { en: 'Values that never change remove a whole kind of bug.', ar: 'القيم التي لا تتغير تزيل نوعًا كاملًا من الأخطاء.' }

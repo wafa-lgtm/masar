@@ -1,0 +1,25 @@
+- id: habit
+  title: { en: Write the class Habit, ar: اكتب الصنف Habit }
+  task:
+    en: |
+      Finish the three methods. `dayKey` and `dayBefore` are ready to use.
+
+      1. `isDone(day)` says whether the habit was done on that day.
+      2. `toggled(day)` returns a new `Habit` in which that day is added, or removed if it was there. The old habit stays as it was.
+      3. `streak(today)` counts the days in a row, starting today, or yesterday if today is not done yet.
+    ar: |
+      أكمل الدوال الثلاث. ‏`dayKey` و`dayBefore` جاهزتان للاستخدام.
+
+      1. تقول `isDone(day)` هل نُفّذت العادة في ذلك اليوم.
+      2. تعيد `toggled(day)` عادة `Habit` جديدة أُضيف إليها ذلك اليوم أو حُذف منها إن كان موجودًا، وتبقى العادة القديمة كما كانت.
+      3. تعدّ `streak(today)` الأيام المتتالية بدءًا من اليوم، أو من الأمس إن لم تُنجز اليوم بعد.
+  hints:
+    - { en: '`done.contains(dayKey(day))`', ar: '`done.contains(dayKey(day))`' }
+    - { en: 'Copy the set before changing it: `{...done, key}` adds, `{...done}..remove(key)` removes.', ar: 'انسخ المجموعة قبل تغييرها: `{...done, key}` تضيف، و`{...done}..remove(key)` تحذف.' }
+    - { en: '`var day = isDone(today) ? today : dayBefore(today);` and then a `while (isDone(day))` that goes back one day at a time.', ar: '`var day = isDone(today) ? today : dayBefore(today);` ثم `while (isDone(day))` تعود يومًا في كل مرة.' }
+  checks:
+    - { en: '`isDone` ignores the time of day', ar: '`isDone` تتجاهل الوقت من اليوم' }
+    - { en: '`toggled` adds, removes, and leaves the old habit alone', ar: '`toggled` تضيف وتحذف وتترك العادة القديمة كما هي' }
+    - { en: '`streak` counts across the end of a month', ar: '`streak` تعدّ عبر نهاية الشهر' }
+    - { en: 'A day that is not over yet breaks nothing', ar: 'اليوم الذي لم ينتهِ لا يقطع شيئًا' }
+    - { en: 'A gap gives 0', ar: 'الانقطاع يعطي 0' }

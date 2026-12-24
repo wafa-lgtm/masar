@@ -1,0 +1,14 @@
+- q: { en: 'Why does the app store the days, and not the streak?', ar: 'لماذا يخزن التطبيق الأيام ولا يخزن عدد الأيام المتتالية؟' }
+  options:
+    - { en: 'Numbers cannot be stored', ar: 'لا يمكن تخزين الأعداد' }
+    - { en: 'The streak follows from the days, and a stored copy could become wrong', ar: 'العدد ينتج من الأيام، والنسخة المخزنة قد تصبح خاطئة' }
+    - { en: 'It saves memory', ar: 'لتوفير الذاكرة' }
+  answer: 1
+  why: { en: 'If you forget the app for a week, nobody would set the stored number back to zero.', ar: 'إن نسيت التطبيق أسبوعًا فلن يعيد أحد الرقم المخزن إلى الصفر.' }
+- q: { en: 'What do you build first?', ar: 'ماذا تبني أولًا؟' }
+  options:
+    - { en: 'The rules, which can be tested without a screen', ar: 'القواعد التي يمكن اختبارها دون شاشة' }
+    - { en: 'The login', ar: 'تسجيل الدخول' }
+    - { en: 'The animations', ar: 'الحركات' }
+  answer: 0
+  why: { en: 'Everything else rests on them.', ar: 'كل ما عداها يعتمد عليها.' }

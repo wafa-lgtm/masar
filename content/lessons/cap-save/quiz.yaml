@@ -1,0 +1,6 @@
+- q: { en: 'What do you gain from the class `TextStore`?', ar: 'ماذا تكسب من الصنف `TextStore`؟' }
+  options:
+    - { en: 'You can change the storage, or use memory in tests, without touching the rest', ar: 'تستطيع تغيير التخزين أو استخدام الذاكرة في الاختبارات دون لمس الباقي' }
+    - { en: 'The text gets shorter', ar: 'يصبح النص أقصر' }
+  answer: 0
+  why: { en: 'That is why the same code runs in this page and on your phone.', ar: 'لهذا يعمل الكود نفسه في هذه الصفحة وعلى هاتفك.' }

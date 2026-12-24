@@ -1,0 +1,23 @@
+- id: undo
+  title: { en: Delete, with undo, ar: الحذف مع التراجع }
+  task:
+    en: |
+      The app below is nearly complete, but the bin does nothing.
+
+      1. `HabitList.remove` removes the habit.
+      2. After that, a snack bar appears, with the action `Undo`.
+      3. `Undo` brings the habit back **in its old place**.
+    ar: |
+      التطبيق أدناه شبه مكتمل، لكن سلة الحذف لا تفعل شيئًا.
+
+      1. تحذف `HabitList.remove` العادة.
+      2. يظهر بعدها شريط صغير فيه الإجراء `Undo`.
+      3. يعيد `Undo` العادة **إلى مكانها القديم**.
+  hints:
+    - { en: 'Let `remove` return the position: `final i = _habits.indexWhere(…); _habits.removeAt(i); _changed(); return i;`', ar: 'اجعل `remove` تعيد الموضع: `final i = _habits.indexWhere(…); _habits.removeAt(i); _changed(); return i;`' }
+    - { en: 'Add `void insert(int position, Habit habit)`, which calls `_habits.insert` and `_changed`.', ar: 'أضف `void insert(int position, Habit habit)` التي تستدعي `_habits.insert` و`_changed`.' }
+    - { en: '`SnackBar(content: …, action: SnackBarAction(label: ''Undo'', onPressed: () => list.insert(position, habit)))`', ar: '`SnackBar(content: …, action: SnackBarAction(label: ''Undo'', onPressed: () => list.insert(position, habit)))`' }
+  checks:
+    - { en: 'Deleting removes the row', ar: 'الحذف يزيل الصف' }
+    - { en: 'A snack bar offers `Undo`', ar: 'يعرض الشريط `Undo`' }
+    - { en: '`Undo` puts it back in its place', ar: 'يعيده `Undo` إلى مكانه' }

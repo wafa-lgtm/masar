@@ -1,0 +1,26 @@
+- id: screen
+  title: { en: Build the habits screen, ar: ابنِ شاشة العادات }
+  task:
+    en: |
+      Finish `HabitsScreen`:
+
+      1. One `CheckboxListTile` for each habit, with its name and `Streak: 0` below.
+      2. Ticking a row calls `list.toggle` for today, and the streak follows.
+      3. The plus button opens a dialog with a `TextField` and a button `Add`. The new habit appears in the list.
+      4. An empty name adds nothing.
+    ar: |
+      أكمل `HabitsScreen`:
+
+      1. عنصر `CheckboxListTile` لكل عادة، فيه اسمها وتحته `Streak: 0`.
+      2. التأشير على صف يستدعي `list.toggle` لليوم، ويتبعه العدد.
+      3. يفتح زر الزائد حوارًا فيه `TextField` وزر `Add`، وتظهر العادة الجديدة في القائمة.
+      4. الاسم الفارغ لا يضيف شيئًا.
+  hints:
+    - { en: 'Put the `ListView` into `ListenableBuilder(listenable: list, builder: …)`.', ar: 'ضع `ListView` داخل `ListenableBuilder(listenable: list, builder: …)`.' }
+    - { en: '`CheckboxListTile(value: habit.isDone(today), onChanged: (_) => list.toggle(habit.id, today), …)`', ar: '`CheckboxListTile(value: habit.isDone(today), onChanged: (_) => list.toggle(habit.id, today), …)`' }
+    - { en: 'Write a `StatefulWidget` named `NameDialog` that returns an `AlertDialog`. The controller lives in its `State`.', ar: 'اكتب `StatefulWidget` اسمه `NameDialog` يعيد `AlertDialog`، ويعيش المتحكم في الـ `State` الخاص به.' }
+  checks:
+    - { en: 'Shows both habits with `Streak: 0`', ar: 'يعرض العادتين مع `Streak: 0`' }
+    - { en: 'Ticking one gives `Streak: 1`', ar: 'التأشير على واحدة يعطي `Streak: 1`' }
+    - { en: 'A new habit can be added', ar: 'يمكن إضافة عادة جديدة' }
+    - { en: 'An empty name adds nothing', ar: 'الاسم الفارغ لا يضيف شيئًا' }
