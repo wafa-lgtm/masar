@@ -45,11 +45,13 @@ Without `npm run setup` the lessons still open, but the Run buttons do not work.
 
 The site is only static files, so any static host works. There is no server.
 
-**GitHub Pages**
+**GitHub Pages** (the choice for this project)
 
 1. Make the repository public. Pages on a private repository needs a paid plan.
 2. In **Settings → Pages**, choose **GitHub Actions** as the source.
-3. In **Actions → Deploy**, press **Run workflow**.
+3. In **Actions → Deploy**, press **Run workflow**. Untick **publish** to only test the build.
+
+GitHub's guideline is 100 GB of traffic a month, enough for about 2,000 new learners who download both compilers. After that visit the compilers come from their own browser. Firebase Hosting's free plan allows 360 MB a day, which is about 8 new learners. If the site needs accounts later, Firebase can provide them while the pages stay on GitHub.
 
 **Any other host**
 
