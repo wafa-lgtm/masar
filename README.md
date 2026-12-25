@@ -2,6 +2,8 @@
 
 A website that teaches Flutter from zero until you can build and publish a whole app. It is in English and Arabic, and it has the real Dart and Flutter compilers inside the page, so you can run, break and fix programs without installing anything.
 
+**Open it: https://wafa-lgtm.github.io/masar/**
+
 موقع يعلّم Flutter من الصفر حتى تبني تطبيقًا كاملًا وتنشره، بالعربية والإنجليزية، وفيه مترجما Dart وFlutter الحقيقيان داخل الصفحة.
 
 ## What is in it
@@ -47,9 +49,10 @@ The site is only static files, so any static host works. There is no server.
 
 **GitHub Pages** (the choice for this project)
 
-1. Make the repository public. Pages on a private repository needs a paid plan.
-2. In **Settings → Pages**, choose **GitHub Actions** as the source.
-3. In **Actions → Deploy**, press **Run workflow**. Untick **publish** to only test the build.
+1. In **Settings → Pages**, choose **GitHub Actions** as the source. You do this once.
+2. In **Actions → Deploy**, press **Run workflow** after each change you want online. Untick **publish** to only test the build.
+
+A copy of this repository must be public too, because Pages on a private one needs a paid plan.
 
 GitHub's guideline is 100 GB of traffic a month, enough for about 2,000 new learners who download both compilers. After that visit the compilers come from their own browser. Firebase Hosting's free plan allows 360 MB a day, which is about 8 new learners. If the site needs accounts later, Firebase can provide them while the pages stay on GitHub.
 
