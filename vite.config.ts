@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
-import preact from '@preact/preset-vite';
 import { contentPlugin } from './build/content.ts';
 
 /** Lists the built files, so that the site can keep all lessons for offline reading. */
@@ -31,6 +30,6 @@ const licenseList = (): Plugin => ({
 // Relative URLs and hash routes: the build runs from any folder of any static host.
 export default defineConfig({
   base: './',
-  plugins: [preact(), contentPlugin(), offlineList(), licenseList()],
+  plugins: [contentPlugin(), offlineList(), licenseList()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
 });

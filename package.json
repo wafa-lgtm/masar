@@ -13,7 +13,6 @@
     "check:exercises": "node tools/check-exercises.mjs"
   },
   "devDependencies": {
-    "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26.6.12",
     "playwright-core": "^1.66.1",
     "typescript": "^7.1.2",
