@@ -30,6 +30,8 @@ const licenseList = (): Plugin => ({
 // Relative URLs and hash routes: the build runs from any folder of any static host.
 export default defineConfig({
   base: './',
+  oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
+  optimizeDeps: { rolldownOptions: { transform: { jsx: { runtime: 'automatic', importSource: 'preact' } } } },
   plugins: [contentPlugin(), offlineList(), licenseList()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
 });
