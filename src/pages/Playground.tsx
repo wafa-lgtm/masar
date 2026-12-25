@@ -13,11 +13,11 @@ const EXAMPLES: { id: string; kind: 'dart' | 'flutter'; title: { en: string; ar:
   { id: 'todo', kind: 'flutter', title: { en: 'To-do list', ar: 'قائمة مهام' } },
   { id: 'calculator', kind: 'flutter', title: { en: 'Calculator', ar: 'آلة حاسبة' } },
   { id: 'tictactoe', kind: 'flutter', title: { en: 'Tic-tac-toe', ar: 'لعبة إكس أو' } },
-  { id: 'animation', kind: 'flutter', title: { en: 'Animated clock', ar: 'ساعة متحركة' } },
+  { id: 'animation', kind: 'flutter', title: { en: 'Drawing and animation', ar: 'الرسم والحركة' } },
   { id: 'arabic', kind: 'flutter', title: { en: 'Arabic and right-to-left', ar: 'واجهة عربية من اليمين لليسار' } },
   { id: 'hello', kind: 'dart', title: { en: 'Hello, Dart', ar: 'أهلًا Dart' } },
   { id: 'fibonacci', kind: 'dart', title: { en: 'Fibonacci (try Step through)', ar: 'فيبوناتشي (جرّب التتبّع)' } },
-  { id: 'inventory', kind: 'dart', title: { en: 'Classes and lists', ar: 'أصناف وقوائم' } },
+  { id: 'inventory', kind: 'dart', title: { en: 'Sealed classes and patterns', ar: 'الأصناف المختومة والأنماط' } },
   { id: 'streams', kind: 'dart', title: { en: 'Async and streams', ar: 'العمل غير المتزامن' } },
 ];
 const source = (id: string) => files[`../../content/examples/${id}.dart`] ?? '';

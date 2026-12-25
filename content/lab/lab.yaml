@@ -1,0 +1,322 @@
+- id: compile
+  level: 1
+  topic: { en: 'Compile errors', ar: 'أخطاء الترجمة' }
+  title: { en: 'It does not even start', ar: 'لا يبدأ أصلًا' }
+  task:
+    en: |
+      This program has **four** errors, and the compiler finds all of them. Take them one at a time, from the top. Each message names a line.
+
+      In the end it prints `Hana is 21`.
+    ar: |
+      في هذا البرنامج **أربعة** أخطاء يجدها المترجم كلها. خذها واحدًا واحدًا من الأعلى، فكل رسالة تذكر سطرًا.
+
+      في النهاية يطبع `Hana is 21`.
+  hints:
+    - { en: 'One line has no semicolon at its end. The error often points to the line **after** it.', ar: 'أحد الأسطر بلا فاصلة منقوطة في نهايته، وغالبًا يشير الخطأ إلى السطر **الذي بعده**.' }
+    - { en: 'Can text go into an `int`? And what is the spelling of `print`?', ar: 'هل يمكن وضع نص في `int`؟ وما تهجئة `print` الصحيحة؟' }
+    - { en: '`describe` promises a `String`, but one path gives nothing back.', ar: 'تعد `describe` بإعادة `String` لكن أحد المسارات لا يعيد شيئًا.' }
+  checks:
+    - { en: 'It compiles, and `main` prints `Hana is 21`', ar: 'يُترجم وتطبع `main` النص `Hana is 21`' }
+    - { en: '`describe` answers for age 0 too: `Omar was just born`', ar: 'تجيب `describe` عن العمر 0 أيضًا: `Omar was just born`' }
+- id: range
+  level: 1
+  topic: { en: 'Lists', ar: 'القوائم' }
+  title: { en: 'One step too far', ar: 'خطوة زائدة' }
+  task:
+    en: |
+      `joinNames` should put commas between names: `Ali, Mona, Zaid`. It crashes with a `RangeError`.
+
+      Read the message: which index was asked for, and which ones exist?
+    ar: |
+      يجب أن تضع `joinNames` فواصل بين الأسماء: `Ali, Mona, Zaid`، لكنها تتعطل بالخطأ `RangeError`.
+
+      اقرأ الرسالة: أي موضع طُلب، وأي المواضع موجود؟
+  hints:
+    - { en: 'Three items have the positions 0, 1 and 2.', ar: 'للعناصر الثلاثة المواضع 0 و1 و2.' }
+    - { en: '`<=` runs once too often. The comma has the same mistake.', ar: 'تعمل `<=` مرة زائدة. وفي الفاصلة الخطأ نفسه.' }
+  checks:
+    - { en: '`Ali, Mona, Zaid`', ar: '`Ali, Mona, Zaid`' }
+    - { en: 'One name has no comma', ar: 'اسم واحد بلا فاصلة' }
+    - { en: 'No names give an empty text', ar: 'بلا أسماء تعطي نصًا فارغًا' }
+- id: null
+  level: 1
+  topic: { en: 'Null safety', ar: 'الأمان من null' }
+  title: { en: 'The name that was not there', ar: 'الاسم الغائب' }
+  task:
+    en: |
+      The badge shows the first letter of a nickname. For Lina it works. For Sami it crashes with `Null check operator used on a null value`.
+
+      People without a nickname should get the first letter of their **name**.
+    ar: |
+      تعرض الشارة أول حرف من اللقب. تعمل مع Lina وتتعطل مع Sami بالخطأ `Null check operator used on a null value`.
+
+      من لا لقب له يجب أن يحصل على أول حرف من **اسمه**.
+  hints:
+    - { en: 'Which `!` promises something that is not always true?', ar: 'أي علامة `!` تعد بشيء ليس صحيحًا دائمًا؟' }
+    - { en: '`nickname ?? name` takes the name if there is no nickname. Mind the empty nickname too.', ar: 'تأخذ `nickname ?? name` الاسم إن لم يوجد لقب. وانتبه أيضًا للقب الفارغ.' }
+  checks:
+    - { en: 'Lina, called Lulu, gets `L`', ar: '‏Lina ولقبها Lulu تحصل على `L`' }
+    - { en: 'Sami, without a nickname, gets `S`', ar: '‏Sami بلا لقب يحصل على `S`' }
+    - { en: 'An empty nickname counts as none', ar: 'اللقب الفارغ كأنه غير موجود' }
+- id: sum
+  level: 1
+  topic: { en: 'Types', ar: 'الأنواع' }
+  title: { en: '10 and 20 make 1020', ar: '‏10 و20 يعطيان 1020' }
+  task:
+    en: |
+      Two numbers from text fields should be added. There is no error, but `10` and `20` give `1020`.
+
+      Text that is not a number counts as 0.
+    ar: |
+      يجب جمع عددين قادمين من حقول نص. لا يظهر خطأ، لكن `10` و`20` يعطيان `1020`.
+
+      النص الذي ليس عددًا يُحسب صفرًا.
+  hints:
+    - { en: 'What does `+` do with two texts?', ar: 'ماذا تفعل `+` مع نصين؟' }
+    - { en: '`int.tryParse(text) ?? 0` never throws.', ar: '‏`int.tryParse(text) ?? 0` لا ترمي استثناءً أبدًا.' }
+  checks:
+    - { en: '`10` and `20` give `30`', ar: '`10` و`20` يعطيان `30`' }
+    - { en: 'Spaces do no harm', ar: 'المسافات لا تضر' }
+    - { en: '`abc` counts as 0', ar: '`abc` تُحسب صفرًا' }
+- id: silent
+  level: 1
+  topic: { en: 'State', ar: 'الحالة' }
+  title: { en: 'The silent button', ar: 'الزر الصامت' }
+  task:
+    en: |
+      Pressing the plus prints a new number to the console, so the variable changes. But the screen always says 0. Why?
+    ar: |
+      الضغط على زر الزائد يطبع رقمًا جديدًا في وحدة التحكم، فالمتغير يتغير. لكن الشاشة تعرض 0 دائمًا. لماذا؟
+  hints:
+    - { en: 'Who tells Flutter that it should draw again?', ar: 'من يخبر Flutter أن عليه الرسم من جديد؟' }
+    - { en: 'Put the change into `setState(() { … })`.', ar: 'ضع التغيير داخل `setState(() { … })`.' }
+  checks:
+    - { en: 'One press shows 1', ar: 'ضغطة واحدة تعرض 1' }
+    - { en: 'Two more show 3', ar: 'ضغطتان أخريان تعرضان 3' }
+- id: await
+  level: 2
+  topic: { en: 'Async', ar: 'البرمجة غير المتزامنة' }
+  title: { en: 'Instance of Future', ar: 'ظهور Instance of Future' }
+  task:
+    en: |
+      The greeting should say `Welcome, Noor (3 new messages)`. Instead it prints something with `Instance of`, and once it even says `0 new messages`.
+
+      There are two bugs of the same family.
+    ar: |
+      يجب أن يقول الترحيب `Welcome, Noor (3 new messages)`، لكنه يطبع شيئًا فيه `Instance of`، ويقول أحيانًا `0 new messages`.
+
+      يوجد خطآن من العائلة نفسها.
+  hints:
+    - { en: '`fetchName()` gives a promise of a name, not the name.', ar: 'تعطي `fetchName()` وعدًا باسم لا الاسم نفسه.' }
+    - { en: '`forEach` does not wait for `async` functions. Use a `for` loop with `await` inside.', ar: 'لا تنتظر `forEach` الدوال من نوع `async`. استخدم حلقة `for` فيها `await`.' }
+  checks:
+    - { en: 'Shows the name', ar: 'يعرض الاسم' }
+    - { en: 'Counts all messages', ar: 'يعدّ كل الرسائل' }
+- id: shared
+  level: 2
+  topic: { en: 'Collections', ar: 'المجموعات' }
+  title: { en: 'Two carts, one list', ar: 'سلتان وقائمة واحدة' }
+  task:
+    en: |
+      Sara starts with a copy of Omar’s cart and adds honey. Suddenly Omar has honey too.
+
+      `copy` must give a cart of its own.
+    ar: |
+      تبدأ Sara بنسخة من سلة Omar وتضيف العسل، وفجأة يظهر العسل عند Omar أيضًا.
+
+      يجب أن تعطي `copy` سلة مستقلة.
+  hints:
+    - { en: 'Does `copy` make a new list, or hand on the same one?', ar: 'هل تنشئ `copy` قائمة جديدة أم تمرر القائمة نفسها؟' }
+    - { en: '`[...items]` makes a new list with the same contents.', ar: 'تنشئ `[...items]` قائمة جديدة بالمحتوى نفسه.' }
+  checks:
+    - { en: 'The copy starts with the same items', ar: 'تبدأ النسخة بالعناصر نفسها' }
+    - { en: 'Adding to the copy leaves the first cart alone', ar: 'الإضافة إلى النسخة لا تغيّر السلة الأولى' }
+    - { en: 'And the other way round', ar: 'والعكس كذلك' }
+- id: remove
+  level: 2
+  topic: { en: 'Loops', ar: 'الحلقات' }
+  title: { en: 'Sawing off the branch', ar: 'يقطع الغصن الذي يجلس عليه' }
+  task:
+    en: |
+      `dropExpired` should remove everything with 0 days left. It crashes with `Concurrent modification during iteration`.
+
+      It must still change the **same list**, since other parts of the app hold on to it.
+    ar: |
+      يجب أن تحذف `dropExpired` كل ما بقي له 0 يوم، لكنها تتعطل بالخطأ `Concurrent modification during iteration`.
+
+      يجب أن تغيّر **القائمة نفسها**، لأن أجزاء أخرى من التطبيق تستخدمها.
+  hints:
+    - { en: 'A list must not change its length while a `for … in` walks through it.', ar: 'يجب ألا يتغير طول القائمة أثناء مرور `for … in` عليها.' }
+    - { en: '`removeWhere` is made for this.', ar: 'صُممت `removeWhere` لهذا بالضبط.' }
+  checks:
+    - { en: 'Expired items are gone, even two in a row', ar: 'تختفي العناصر المنتهية حتى لو تتابع اثنان' }
+    - { en: 'The list is still the same one', ar: 'تبقى القائمة هي نفسها' }
+- id: json
+  level: 2
+  topic: { en: 'JSON', ar: 'JSON' }
+  title: { en: 'Works on Monday, crashes on Tuesday', ar: 'يعمل الإثنين ويتعطل الثلاثاء' }
+  task:
+    en: |
+      The server sends prices. On Monday the price was `12.5`. On Tuesday it is `12`, and the app says `type 'int' is not a subtype of type 'double'`. One product even has no price at all.
+
+      `Product.price` should be `null` when there is none.
+
+      A small surprise: in the browser, whole and decimal numbers are the same kind, so here only the missing price crashes. Write it so that it also works on a phone.
+    ar: |
+      يرسل الخادم أسعارًا. كان السعر يوم الإثنين `12.5` وأصبح يوم الثلاثاء `12`، فيقول التطبيق `type 'int' is not a subtype of type 'double'`. وهناك منتج بلا سعر أصلًا.
+
+      يجب أن تكون `Product.price` هي `null` عندما لا يوجد سعر.
+
+      مفاجأة صغيرة: في المتصفح الأعداد الصحيحة والعشرية نوع واحد، لذا لا يتعطل هنا إلا السعر الناقص. اكتبه بحيث يعمل على الهاتف أيضًا.
+  hints:
+    - { en: '`num` is the parent of `int` and `double`.', ar: '`num` هو أب `int` و`double`.' }
+    - { en: '`(json[price] as num?)?.toDouble()`', ar: '`(json[price] as num?)?.toDouble()`' }
+  checks:
+    - { en: 'Reads `12.5`', ar: 'يقرأ `12.5`' }
+    - { en: 'Reads `12`', ar: 'يقرأ `12`' }
+    - { en: 'A missing price is `null`', ar: 'السعر الناقص هو `null`' }
+- id: overflow
+  level: 2
+  topic: { en: 'Layout', ar: 'التخطيط' }
+  title: { en: 'Stripes at the edge', ar: 'خطوط عند الحافة' }
+  task:
+    en: |
+      The product row shows yellow and black stripes. Repair it:
+
+      - The long name gets as much room as there is, and ends in `…` on one line.
+      - The price stays completely visible.
+      - The tags below move to the next line when there is no more room.
+    ar: |
+      يعرض صف المنتج خطوطًا صفراء وسوداء. أصلحه:
+
+      - يأخذ الاسم الطويل المساحة المتاحة وينتهي بـ `…` في سطر واحد.
+      - يبقى السعر ظاهرًا بالكامل.
+      - تنتقل الوسوم في الأسفل إلى السطر التالي عندما لا تبقى مساحة.
+  hints:
+    - { en: 'The name needs `Expanded`, `maxLines` and `overflow`.', ar: 'يحتاج الاسم إلى `Expanded` و`maxLines` و`overflow`.' }
+    - { en: 'A row that continues on the next line is called `Wrap`.', ar: 'الصف الذي يكمل على السطر التالي اسمه `Wrap`.' }
+  checks:
+    - { en: 'No overflow', ar: 'لا تجاوز للمساحة' }
+    - { en: 'The price is fully visible', ar: 'السعر ظاهر بالكامل' }
+    - { en: 'All six tags are on the screen', ar: 'الوسوم الستة كلها على الشاشة' }
+- id: dispose
+  level: 2
+  topic: { en: 'Life of a State', ar: 'حياة الـ State' }
+  title: { en: 'A ghost keeps ticking', ar: 'شبح يواصل العد' }
+  task:
+    en: |
+      The timer page counts seconds. When you go back, the console fills up with `setState() called after dispose()`.
+
+      The page is gone, but something it started is still running.
+    ar: |
+      تعدّ صفحة المؤقت الثواني. وعندما تعود منها تمتلئ وحدة التحكم بالخطأ `setState() called after dispose()`.
+
+      اختفت الصفحة، لكن شيئًا بدأته ما زال يعمل.
+  hints:
+    - { en: 'What is started in `initState`? Where is it stopped?', ar: 'ما الذي يبدأ في `initState`؟ وأين يتوقف؟' }
+    - { en: 'Keep the timer in a field, and call `_timer.cancel()` in `dispose`, before `super.dispose()`.', ar: 'احفظ المؤقت في حقل واستدعِ `_timer.cancel()` في `dispose` قبل `super.dispose()`.' }
+  checks:
+    - { en: 'The timer counts', ar: 'المؤقت يعدّ' }
+    - { en: 'After going back there are no errors', ar: 'لا أخطاء بعد الرجوع' }
+- id: keys
+  level: 3
+  topic: { en: 'Keys', ar: 'المفاتيح' }
+  title: { en: 'The jumping tick', ar: 'علامة الصح القافزة' }
+  task:
+    en: |
+      Tick **Adam**, then press `Remove first`. Adam leaves the list, but now **Bilal** is ticked, although nobody touched Bilal.
+
+      Each guest must keep their own tick.
+    ar: |
+      أشّر على **Adam** ثم اضغط `Remove first`. يخرج Adam من القائمة لكن **Bilal** يصبح مؤشرًا عليه مع أن أحدًا لم يلمسه.
+
+      يجب أن يحتفظ كل ضيف بعلامته الخاصة.
+  hints:
+    - { en: 'Flutter matches old and new rows by position. How could it know that the first row is somebody else now?', ar: 'يطابق Flutter الصفوف القديمة والجديدة حسب الموضع. فكيف يعرف أن الصف الأول أصبح لشخص آخر؟' }
+    - { en: 'Give each row a `key` that belongs to the guest.', ar: 'أعطِ كل صف `key` يخص الضيف نفسه.' }
+  checks:
+    - { en: 'Adam can be ticked', ar: 'يمكن التأشير على Adam' }
+    - { en: 'After removing Adam nobody is ticked', ar: 'بعد حذف Adam لا أحد مؤشر عليه' }
+    - { en: 'A tick on Dina survives when Bilal leaves', ar: 'تبقى علامة Dina عند خروج Bilal' }
+- id: race
+  level: 3
+  topic: { en: 'Async', ar: 'البرمجة غير المتزامنة' }
+  title: { en: 'The old answer wins', ar: 'الجواب القديم يفوز' }
+  task:
+    en: |
+      While someone types, each letter starts a search. The server answers short questions more slowly. So the answer for `t` comes in **after** the answer for `tea`, and replaces it.
+
+      Only the answer to the newest question may be shown.
+    ar: |
+      أثناء الكتابة يبدأ كل حرف بحثًا جديدًا. ويجيب الخادم عن الأسئلة القصيرة ببطء أكبر، فيصل جواب `t` **بعد** جواب `tea` ويحل محله.
+
+      يجب ألا يظهر إلا جواب أحدث سؤال.
+  hints:
+    - { en: 'When an answer arrives: how do you know whether it is still wanted?', ar: 'عندما يصل جواب، كيف تعرف أنه ما زال مطلوبًا؟' }
+    - { en: 'Give each search a number: `final mine = ++_latest;` before the `await`.', ar: 'أعطِ كل بحث رقمًا: `final mine = ++_latest;` قبل `await`.' }
+    - { en: 'After the `await`: `if (mine == _latest) result = answer;`', ar: 'بعد `await`: ‏`if (mine == _latest) result = answer;`' }
+  checks:
+    - { en: 'Shows the answer for `tea`', ar: 'يعرض جواب `tea`' }
+    - { en: 'A single search still works', ar: 'البحث المفرد ما زال يعمل' }
+    - { en: 'Never shows an old answer, even for a moment', ar: 'لا يعرض جوابًا قديمًا ولو للحظة' }
+- id: equal
+  level: 3
+  topic: { en: 'Objects', ar: 'الكائنات' }
+  title: { en: 'Twins that do not know each other', ar: 'توأمان لا يعرف أحدهما الآخر' }
+  task:
+    en: |
+      The player collects stars and visits every place only once. `visited` is a `Set`, so (2, 3) should be in it once. But the set has 3 entries, and `contains` says `false`.
+
+      Repair the class `Place`. The set stays as it is.
+    ar: |
+      يجمع اللاعب النجوم ويزور كل مكان مرة واحدة فقط. ‏`visited` مجموعة `Set`، فيجب أن يوجد (2, 3) فيها مرة واحدة. لكن في المجموعة 3 عناصر، وتجيب `contains` بـ `false`.
+
+      أصلح الصنف `Place`، وتبقى المجموعة كما هي.
+  hints:
+    - { en: 'Without help, Dart calls two objects equal only when they are the same object.', ar: 'دون مساعدة تعد Dart كائنين متساويين فقط إذا كانا الكائن نفسه.' }
+    - { en: 'Override `operator ==` **and** `hashCode`. A `Set` looks at the hash first.', ar: 'أعد تعريف `operator ==` **و**`hashCode`، فالمجموعة تنظر إلى الـ hash أولًا.' }
+    - { en: '`int get hashCode => Object.hash(x, y);`', ar: '`int get hashCode => Object.hash(x, y);`' }
+  checks:
+    - { en: 'Two places with the same numbers are equal', ar: 'المكانان بالأرقام نفسها متساويان' }
+    - { en: 'Different places are not', ar: 'المكانان المختلفان ليسا متساويين' }
+    - { en: 'A `Set` holds each place once', ar: 'تحتفظ `Set` بكل مكان مرة واحدة' }
+- id: vanish
+  level: 3
+  topic: { en: 'State', ar: 'الحالة' }
+  title: { en: 'The text that vanishes', ar: 'النص الذي يختفي' }
+  task:
+    en: |
+      Write a message, then switch on `Urgent`. The text is gone.
+
+      Nothing in the switch touches the text field. So who empties it?
+    ar: |
+      اكتب رسالة ثم شغّل `Urgent`، فيختفي النص.
+
+      لا شيء في المفتاح يلمس حقل النص. فمن الذي يفرغه؟
+  hints:
+    - { en: 'Which code runs again after every `setState`?', ar: 'أي كود يعمل من جديد بعد كل `setState`؟' }
+    - { en: 'A new controller in every `build` starts empty each time. Make it a field of the `State`.', ar: 'المتحكم الجديد في كل `build` يبدأ فارغًا كل مرة. اجعله حقلًا في الـ `State`.' }
+    - { en: 'Don’t forget `dispose`.', ar: 'لا تنسَ `dispose`.' }
+  checks:
+    - { en: 'The text stays after switching', ar: 'يبقى النص بعد استخدام المفتاح' }
+    - { en: 'The switch still works', ar: 'المفتاح ما زال يعمل' }
+- id: refetch
+  level: 3
+  topic: { en: 'Network', ar: 'الشبكة' }
+  title: { en: 'One like, one more request', ar: 'إعجاب واحد وطلب جديد' }
+  task:
+    en: |
+      With each press on the heart, the quote disappears, a circle turns, and the quote comes back. The console shows a new request each time.
+
+      The quote should be fetched **once**.
+    ar: |
+      مع كل ضغطة على القلب يختفي الاقتباس وتدور دائرة ثم يعود. وتعرض وحدة التحكم طلبًا جديدًا في كل مرة.
+
+      يجب جلب الاقتباس **مرة واحدة**.
+  hints:
+    - { en: '`build` runs after each `setState`. What does it call?', ar: 'تعمل `build` بعد كل `setState`. فماذا تستدعي؟' }
+    - { en: 'Keep the `Future` in a field: `late final _quote = fetchQuote();`', ar: 'احفظ الـ `Future` في حقل: `late final _quote = fetchQuote();`' }
+  checks:
+    - { en: 'The quote appears', ar: 'يظهر الاقتباس' }
+    - { en: 'Three likes send no new request', ar: 'ثلاثة إعجابات لا ترسل طلبًا جديدًا' }
+    - { en: 'The quote stays visible, with `3 likes`', ar: 'يبقى الاقتباس ظاهرًا مع `3 likes`' }
