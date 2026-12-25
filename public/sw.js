@@ -18,7 +18,7 @@ self.addEventListener('fetch', (e) => {
   const path = url.pathname.slice(scope.pathname.length);
   if (/^sdk\/[^/]+\/.+/.test(path) && !path.endsWith('.z')) {
     e.respondWith(sdkFile(url.origin + url.pathname));
-  } else if (!path.startsWith('sdk/')) {
+  } else if (!path.startsWith('sdk/') || path === 'sdk/manifest.json') {
     e.respondWith(appFile(e.request));
   }
 });
@@ -47,7 +47,8 @@ async function appFile(request) {
     return res;
   } catch (err) {
     const hit = await cache.match(request, { ignoreSearch: true });
-    if (hit) return hit;
+    // A fresh Response has no URL of its own, so a worker or frame keeps the query it was asked for with.
+    if (hit) return new Response(hit.body, { status: hit.status, headers: hit.headers });
     throw err;
   }
 }

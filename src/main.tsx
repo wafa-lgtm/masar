@@ -80,4 +80,4 @@ function App() {
 }
 
 render(<App />, document.getElementById('app')!);
-if (import.meta.env.PROD && 'serviceWorker' in navigator) void navigator.serviceWorker.register('sw.js').catch(() => {});
+if (import.meta.env.PROD && 'serviceWorker' in navigator) setTimeout(() => { void import('./offline').then((m) => m.keepOffline()).catch(() => {}); }, 3000);
