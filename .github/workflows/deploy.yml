@@ -2,30 +2,26 @@
 #
 # It runs only when you press "Run workflow" on the Actions tab. Before the first
 # run, open Settings > Pages and choose "GitHub Actions" as the source. On a free
-# account, Pages needs a public repository.
-#
-# To publish on every push instead, add under `on:`
-#   push:
-#     branches: [main]
+# account, Pages needs a public repository. Untick "publish" to only test the build.
 name: Deploy
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the site after building it
+        type: boolean
+        default: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -40,9 +36,20 @@ jobs:
       - run: npm run check:content
       - run: npm run setup
       - run: npm run build
-      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  publish:
+    needs: build
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
