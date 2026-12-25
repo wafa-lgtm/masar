@@ -29,6 +29,8 @@ export function Settings() {
         {!sure ? <button type="button" class="btn plain" onClick={() => setSure(true)}>{tr('Erase progress', 'محو التقدم')}</button>
           : <button type="button" class="btn danger" onClick={() => { store.reset(); setSure(false); setNote(tr('Progress erased.', 'مُحي تقدمك.')); }}>{tr('Erase everything for good', 'محو كل شيء نهائيًا')}</button>}</p>
       {note && <p role="status">{note}</p>}
+      <h2>{tr('Open source', 'المصادر المفتوحة')}</h2>
+      <p>{tr('This site runs the official Dart and Flutter tools. It is not made or endorsed by Google.', 'يشغّل هذا الموقع أدوات Dart وFlutter الرسمية، وليس من صنع Google ولا معتمدًا منها.')} <a href="licenses.txt" target="_blank">{tr('Licences', 'التراخيص')}</a></p>
     </div>
   </>;
 }

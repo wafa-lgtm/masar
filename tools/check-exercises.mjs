@@ -12,7 +12,7 @@ import { compileLesson, isFlutter, loadCourse, loadExercises, loadLab } from '..
 const filter = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '';
 let base = process.argv.find((a) => a.startsWith('--base='))?.slice(7);
 let server;
-if (!base) { server = await createServer({ server: { port: 0 }, logLevel: 'error' }); await server.listen(); base = server.resolvedUrls.local[0]; }
+if (!base) { server = await createServer({ server: { port: 0, hmr: false, watch: null }, logLevel: 'error' }); await server.listen(); base = server.resolvedUrls.local[0]; }
 
 const jobs = [];
 const lessons = loadCourse().flatMap((m) => m.lessons);

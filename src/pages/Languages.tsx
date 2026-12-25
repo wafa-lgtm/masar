@@ -18,7 +18,7 @@ export function Languages() {
       <div class="table matrix" tabIndex={0}><table>
         <thead><tr><th>{tr('Tool', 'الأداة')}</th>{COLUMNS.map(([, n]) => <th dir="ltr">{n}</th>)}</tr></thead>
         <tbody>{data.matrix.map((m) => <tr class={m.name === 'Flutter' ? 'ours' : ''}>
-          <th scope="row"><a href={m.url} target="_blank" rel="noopener" dir="ltr">{m.name}</a><small dir="ltr">{m.lang}</small></th>
+          <th scope="row"><a href={m.url} target="_blank" rel="noopener" dir="ltr">{m.name}</a><small><bdi>{m.lang}</bdi></small></th>
           {COLUMNS.map(([c]) => <td><span class={`can ${m[c]}`}>{m[c] === 'yes' ? <Icon name="check" size={16} /> : null}<span class={m[c] === 'yes' ? 'sr' : ''}>{label[m[c]]}</span></span></td>)}
         </tr>)}</tbody>
       </table></div>

@@ -9,7 +9,7 @@
 // gzips the rest to `<name>.z`. public/sw.js unpacks them in the browser, so
 // the result works on any static host and no file comes near GitHub's limits.
 import { execFileSync } from 'node:child_process';
-import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
@@ -74,4 +74,6 @@ if (!existsSync(join(cache, 'flutter/version.json')) || process.argv.includes('-
 }
 rmSync(out, { recursive: true, force: true });
 const manifest = { dart: await pack('dart', join(cache, 'dart')), flutter: await pack('flutter', join(cache, 'flutter')) };
+copyFileSync(join(cache, 'flutter/assets/NOTICES'), join(out, 'NOTICES-flutter.txt'));
+copyFileSync(join(cache, 'flutter/devtools/assets/NOTICES'), join(out, 'NOTICES-devtools.txt'));
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 1));

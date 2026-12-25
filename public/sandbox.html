@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <style>body{margin:0;overflow:hidden;background:transparent}</style>
 <script>
-  // Classic script on purpose: sandbox.js locates its files through document.currentScript.
-  const s = document.createElement('script');
-  s.src = new URLSearchParams(location.search).get('sdk') + 'sandbox.js';
-  s.onerror = () => parent.postMessage({ action: 'error', message: 'sandbox.js did not load' }, '*');
-  document.head.appendChild(s);
+  // This page runs code, so it works only inside this site, and only with this site's own files.
+  const folder = new URLSearchParams(location.search).get('sdk') ?? '';
+  let ours = false;
+  try { ours = parent !== window && parent.location.origin === location.origin; } catch { /* a page of another site */ }
+  if (ours && /^(dart|flutter)-[\w.-]+\/$/.test(folder)) {
+    // Classic script on purpose: sandbox.js locates its files through document.currentScript.
+    const s = document.createElement('script');
+    s.src = 'sdk/' + folder + 'sandbox.js';
+    s.onerror = () => parent.postMessage({ action: 'error', message: 'sandbox.js did not load' }, '*');
+    document.head.appendChild(s);
+  }
 </script>
 </head>
 <body></body>

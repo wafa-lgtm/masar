@@ -472,3 +472,4 @@ progress { width: 100%; height: 6px; accent-color: var(--ink); }
 .runner .listing { max-height: 620px; overflow: auto; }
 .lesson-body li:has(> input[type='checkbox']) { list-style: none; margin-inline-start: -1.2em; }
 .lesson-body li > input[type='checkbox'] { accent-color: var(--accent, #ffcb05); margin-inline-end: .5em; }
+.table { position: relative; } /* Hidden labels inside must scroll with the table */

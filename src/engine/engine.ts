@@ -1,6 +1,6 @@
 // One running Dart or Flutter toolchain: compiler, language server and package cache in a Web Worker.
 import { Rpc } from './rpc';
-import { download, ensureServiceWorker, pageBase, sdkRoot, type Kind, type SdkInfo } from './sdk';
+import { download, ensureServiceWorker, pageBase, type Kind, type SdkInfo } from './sdk';
 import { LanguageClient } from './lsp';
 
 export type Phase = 'idle' | 'download' | 'start' | 'ready' | 'error';
@@ -27,7 +27,7 @@ export class Engine {
     await ensureServiceWorker();
     engine.info = await download(kind, (d, t) => onPhase('download', d, t));
     onPhase('start');
-    engine.worker = new Worker(`${pageBase}engine-worker.js?sdk=${encodeURIComponent(sdkRoot + engine.info.path)}`, { type: 'module' });
+    engine.worker = new Worker(`${pageBase}engine-worker.js?sdk=${encodeURIComponent(engine.info.path)}`, { type: 'module' });
     const port = await new Promise<MessagePort>((resolve, reject) => {
       engine.worker.onmessage = (e) => e.data.action === 'session' ? resolve(e.data.port) : reject(new Error(e.data.message));
       engine.worker.onerror = (e) => reject(new Error(e.message || 'The compiler worker did not start'));
@@ -76,7 +76,7 @@ export class Workspace {
   async sandbox(container: HTMLElement): Promise<Sandbox> {
     const iframe = document.createElement('iframe');
     iframe.title = 'Program output';
-    iframe.src = `${pageBase}sandbox.html?sdk=${encodeURIComponent(sdkRoot + this.engine.info.path)}`;
+    iframe.src = `${pageBase}sandbox.html?sdk=${encodeURIComponent(this.engine.info.path)}`;
     const port = await new Promise<MessagePort>((resolve, reject) => {
       const timer = setTimeout(() => done(() => reject(new Error('The preview did not start in time'))), 120_000);
       const onMessage = (e: MessageEvent) => {

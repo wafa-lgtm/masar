@@ -1,0 +1,48 @@
+# Builds the site and publishes it on GitHub Pages.
+#
+# It runs only when you press "Run workflow" on the Actions tab. Before the first
+# run, open Settings > Pages and choose "GitHub Actions" as the source. On a free
+# account, Pages needs a public repository.
+#
+# To publish on every push instead, add under `on:`
+#   push:
+#     branches: [main]
+name: Deploy
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.4 # Upgrade on purpose: the in-page compiler is built from this version.
+          cache: true
+      - run: npm ci
+      - run: npm run check:content
+      - run: npm run setup
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
