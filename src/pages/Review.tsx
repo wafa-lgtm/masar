@@ -11,7 +11,8 @@ const useBank = () => useLoaded<BankQuestion[]>(banks[lang.value], 'quiz' + lang
 
 export function Review() {
   const bank = useBank();
-  const [ids] = useState(() => store.due().slice(0, 20));
+  const [due] = useState(() => store.due());
+  const ids = useMemo(() => bank ? due.filter((id) => bank.some((x) => x.id === id)).slice(0, 20) : [], [bank]); // A question may have been removed from the course.
   const [at, setAt] = useState(0);
   const [answered, setAnswered] = useState(false);
   const q = bank?.find((x) => x.id === ids[at]);

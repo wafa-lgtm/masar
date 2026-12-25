@@ -85,6 +85,7 @@ export function Runner(p: RunnerProps) {
         onChange: (s) => {
           text.current = s;
           p.onText?.(s);
+          if (session.eager) setCompileErrors([]); // The analyser has newer answers in a moment.
           clearTimeout(timer.current);
           timer.current = window.setTimeout(() => {
             store.saveCode(p.storageKey, s === p.code ? null : s);
@@ -114,7 +115,7 @@ export function Runner(p: RunnerProps) {
     const errors = parseCompileError(message).filter((e) => e.file === 'main.dart' || e.file === 'test.dart');
     const mine = errors.filter((e) => e.file === 'main.dart');
     const list = mine.length ? mine : errors.length ? [] : [{ file: '', line: 1, column: 1, message }];
-    setCompileErrors(list.map((e) => ({ ...e, severity: 1 })));
+    setCompileErrors(list.map((e) => ({ ...e, severity: 1 })).sort((a, b) => a.line - b.line));
     for (const e of list.slice(0, 1)) { const a = adviceFor(e.message); if (a) store.mistake(a.id); }
     return errors.filter((e) => e.file === 'test.dart');
   }
@@ -215,11 +216,12 @@ export function Runner(p: RunnerProps) {
   function reset() { text.current = p.code; if (editor.current) editor.current.text = p.code; store.saveCode(p.storageKey, null); clearOutput(); setResults(null); }
 
   async function quickFix(problem: Problem) {
-    if (!problem.raw || !session.lsp) return;
+    if (!problem.raw || !session.lsp) return false;
     const found: any[] = (await session.lsp.codeActions(FILE, problem.raw.range, [problem.raw])) ?? [];
     const action = found.find((a) => a.edit && a.kind?.startsWith('quickfix') && !/ignore/i.test(a.title));
     const edits = action?.edit.documentChanges?.[0]?.edits ?? Object.values(action?.edit.changes ?? {})[0];
-    if (edits?.length) editor.current?.apply(edits); else setShowProblem(null);
+    if (edits?.length) editor.current?.apply(edits);
+    return !!edits?.length;
   }
 
   const status = session.status.value;
@@ -265,12 +267,13 @@ export function Runner(p: RunnerProps) {
             <h4>{t('problems')} {errorCount > 0 && <span class="count">{errorCount}</span>}</h4>
             <ul>{errors.slice(0, 8).map((x, i) => {
               const advice = adviceFor(x.message, x.code);
+              const known = x.raw ? x : problems.find((y) => y.line === x.line && y.severity === x.severity); // The analyser's twin of a compiler error can offer a fix.
               const expanded = showProblem === i || (showProblem === null && i === 0 && x.severity === 1);
               return <li key={i} class={`sev${x.severity}`}>
                 <button type="button" class="problem" aria-expanded={expanded} onClick={() => { setShowProblem(expanded ? -1 : i); editor.current?.goto(x.line, x.column); }}>
                   <span class="problem-line" dir="ltr">{x.line}</span><span dir="ltr">{x.message.split('\n')[0]}</span>
                 </button>
-                {expanded && <AdviceCard advice={advice} message={advice ? undefined : x.message} quickFix={x.raw && x.severity <= 3 ? () => { void quickFix(x); } : undefined} />}
+                {expanded && <AdviceCard advice={advice} message={advice ? undefined : x.message} quickFix={known ? () => quickFix(known) : undefined} />}
               </li>;
             })}</ul>
           </div>}
