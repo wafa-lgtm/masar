@@ -12,7 +12,7 @@ const root = join(import.meta.dirname, '..');
 const content = join(root, 'content');
 const problems = [];
 const report = (where, what) => problems.push(`${where}: ${what}`);
-const both = (where, t) => { if (!t?.en?.toString().trim() || !t?.ar?.toString().trim()) report(where, 'text missing in one language'); };
+const both = (where, t) => { if (!t?.en?.toString().trim() || !t?.ar?.toString().trim()) report(where, 'text missing in one language'); const extra = Object.keys(t ?? {}).filter((k) => k !== 'en' && k !== 'ar'); if (extra.length) report(where, `a comma cut this text short, put it in quotes: ${extra[0]}`); };
 
 const course = parse(readFileSync(join(content, 'course.yaml'), 'utf8'));
 const lessons = course.flatMap((m) => m.lessons);

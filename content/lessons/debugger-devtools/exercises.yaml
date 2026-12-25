@@ -1,5 +1,5 @@
 - id: wrong
-  title: { en: Wrong, but no error, ar: نتيجة خاطئة بلا خطأ }
+  title: { en: 'Wrong, but no error', ar: نتيجة خاطئة بلا خطأ }
   task:
     en: |
       `longestStreak` should give the length of the longest run of `true` values, for example the most days in a row on which someone practised.

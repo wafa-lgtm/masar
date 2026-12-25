@@ -23,7 +23,7 @@ const run = (args, cwd) => execFileSync(dart, args, { cwd, stdio: 'inherit' });
 
 const DROP = [
   /\.map$/, /\.symbols$/, /^canvaskit\/(skwasm|wimp|webparagraph)/,
-  /^devtools\/canvaskit\/(skwasm|wimp|webparagraph|chromium)/, /^devtools\/main\.dart\.(wasm|mjs)$/,
+  /^devtools\/canvaskit\/(skwasm|wimp|webparagraph)/, /^devtools\/main\.dart\.(wasm|mjs)$/,
   /^devtools\/assets\/packages\/perfetto_ui_compiled/, /NOTICES$/, /flutter_service_worker\.js$/,
 ];
 

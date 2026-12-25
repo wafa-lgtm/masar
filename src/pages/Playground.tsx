@@ -72,7 +72,7 @@ export function Playground() {
     await new Promise(requestAnimationFrame);
     const frame = document.createElement('iframe');
     frame.title = 'Flutter DevTools';
-    frame.src = `${sdkRoot}${info.path}devtools.html`;
+    frame.src = `${sdkRoot}${info.path}devtools.html?compiler=js`;
     const onMessage = (e: MessageEvent) => {
       if (e.source !== frame.contentWindow || e.data?.action !== 'connect') return;
       window.removeEventListener('message', onMessage);
@@ -80,6 +80,7 @@ export function Playground() {
     };
     window.addEventListener('message', onMessage);
     devtools.current!.replaceChildren(frame);
+    devtools.current!.parentElement!.scrollIntoView({ block: 'end' });
   }
 
   return <div class="play">

@@ -88,11 +88,11 @@ export function Runner(p: RunnerProps) {
           clearTimeout(timer.current);
           timer.current = window.setTimeout(() => {
             store.saveCode(p.storageKey, s === p.code ? null : s);
-            if (session.status.value.phase === 'ready') void session.analyze(owner.current, s).catch(() => {});
+            analyzeLater();
           }, 350);
         },
         // Analysis starts on its own only when nothing has to be downloaded.
-        onFocus: () => { void isDownloaded(p.kind).then((yes) => { if (yes) void session.analyze(owner.current, text.current).catch(() => {}); }); },
+        onFocus: () => { void isDownloaded(p.kind).then((yes) => { if (yes && session.eager) void session.analyze(owner.current, text.current).catch(() => {}); }); },
         onRun: () => actions.current.run(), onFormat: () => actions.current.format(),
         lsp: () => session.lsp,
       });
@@ -132,8 +132,8 @@ export function Runner(p: RunnerProps) {
     await new Promise(requestAnimationFrame); // The stage must exist before the program draws into it.
   }
 
-  /** Analysis shares the compiler's thread, so it starts after the first result is on screen. */
-  function analyzeLater() { if (alive.current && session.status.value.phase === 'ready') void session.analyze(owner.current, text.current).catch(() => {}); }
+  /** Looks for problems without holding up the program. */
+  function analyzeLater() { if (alive.current && session.eager && session.status.value.phase === 'ready') void session.analyze(owner.current, text.current).catch(() => {}); }
 
   async function run() {
     if (busy) return;
@@ -151,7 +151,7 @@ export function Runner(p: RunnerProps) {
     try {
       const r = await session.hotReload(text.current);
       if (r.compileError) failCompile(r.compileError);
-    } finally { setBusy(''); }
+    } finally { setBusy(''); analyzeLater(); }
   }
   async function stop() { await session.stop(); setRunning(false); setBusy(''); stage.current?.replaceChildren(); }
 

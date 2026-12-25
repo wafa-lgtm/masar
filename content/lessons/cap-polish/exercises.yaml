@@ -1,5 +1,5 @@
 - id: undo
-  title: { en: Delete, with undo, ar: الحذف مع التراجع }
+  title: { en: 'Delete, with undo', ar: الحذف مع التراجع }
   task:
     en: |
       The app below is nearly complete, but the bin does nothing.

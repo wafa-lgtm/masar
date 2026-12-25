@@ -14,6 +14,13 @@ export interface Status { phase: 'idle' | 'download' | 'start' | 'ready' | 'erro
 export interface Owner { diagnostics(d: Diagnostic[]): void; lost(): void }
 export interface RunResult { ok: boolean; compileError?: string; crashed?: boolean }
 
+/**
+ * The first look at a Flutter file takes the analyser about ten seconds, and one worker does one thing
+ * at a time. Computers with room for it get a second worker, so that running and reloading stay instant.
+ * Phones and small tablets analyse only when asked (formatting, suggestions).
+ */
+const ROOMY = ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) >= 8 && navigator.hardwareConcurrency >= 4 && !matchMedia('(pointer: coarse)').matches;
+
 declare global {
   interface Window {
     masarInstrument?: (s: string) => string; masarGuard?: (s: string) => string;
@@ -42,6 +49,8 @@ class Session {
   private owner?: Owner;
   private sandbox?: Sandbox;
   private lspStart?: Promise<LanguageClient>;
+  /** False when analysing would hold up the compiler. */
+  get eager() { return this.kind === 'dart' || ROOMY || !!this.lsp; }
   private runs = 0;
 
   constructor(readonly kind: Kind) {}
@@ -83,11 +92,17 @@ class Session {
 
   async analyze(owner: Owner, text: string) {
     await this.claim(owner);
-    this.lspStart ??= this.ws!.languageClient();
+    this.lspStart ??= this.analyser().catch((e) => { this.lspStart = undefined; throw e; });
     this.lsp = await this.lspStart;
     if (this.owner !== owner) return;
     this.lsp.onDiagnostics(FILE, (d) => this.owner?.diagnostics(d));
     this.lsp.sync(FILE, text);
+  }
+
+  private async analyser() {
+    if (this.kind === 'dart' || !ROOMY) return this.ws!.languageClient();
+    const second = await Engine.start(this.kind, () => {});
+    return (await second.workspace()).languageClient();
   }
 
   async stop() {
